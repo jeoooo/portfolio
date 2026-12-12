@@ -14,7 +14,7 @@ type PostGlob = {
 };
 
 export async function getStaticPaths() {
-  const posts = (await Astro.glob('../../blog/*.md')) as PostGlob[];
+  const posts = Object.values(import.meta.glob('../../blog/*.md', { eager: true })) as PostGlob[];
   return posts.map((post: PostGlob) => {
     const slug = post.file.split('/').pop()?.replace('.md', '') ?? '';
     return {
