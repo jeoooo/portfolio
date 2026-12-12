@@ -2,7 +2,7 @@
 import Footer from "../components/astro-components/Footer.astro";
 import Head from "../components/astro-components/Head.astro";
 import Navbar from "../components/astro-components/Navbar.astro";
-const allPosts = await Astro.glob('../blog/*.md');
+const allPosts = Object.values(import.meta.glob('../blog/*.md', { eager: true })) as any[];
 
 function slugFromFile(file: string): string {
   return file.split('/').pop()?.replace('.md', '') ?? '';

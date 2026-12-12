@@ -1,3 +1,6 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
 /* ============================================================
    Swiss Design System — Global Tokens & Base Styles
    --color-main:      #000000 (foreground, text, borders)
