@@ -4,18 +4,14 @@
    * - lit:  shipped with it (solid border, hover inverts)
    * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
    */
-  let { element, compact = false } = $props();
+  let { element, compact = false, current = false, onselect = undefined } = $props();
 
   const lit = $derived(Boolean(element.lit));
+  // Shipped cells become buttons when someone is listening for a selection.
+  const interactive = $derived(lit && !current && typeof onselect === "function");
 </script>
 
-<li
-  class="cell"
-  class:dim={!lit}
-  class:compact
-  style="--c:{element.col};--r:{element.row};--o:{element.col}"
-  aria-hidden={lit ? undefined : "true"}
->
+{#snippet face()}
   <span class="z ibm-plex-mono-regular">{element.z}</span>
   <img
     class="logo"
@@ -29,21 +25,66 @@
   />
   <span class="sym font-syne" data-len={Math.min(element.symbol.length, 4)}>{element.symbol}</span>
   <span class="name" class:long={element.name.length > 8}>{element.name}</span>
+{/snippet}
+
+<li
+  class="cell"
+  class:dim={!lit}
+  class:compact
+  class:interactive
+  class:current
+  aria-current={current ? "true" : undefined}
+  style="--c:{element.col};--r:{element.row};--o:{element.col}"
+  aria-hidden={lit ? undefined : "true"}
+>
+  {#if interactive}
+    <button
+      type="button"
+      class="face"
+      aria-haspopup="dialog"
+      aria-label="{element.name}, atomic number {element.z}. Open details"
+      onclick={() => onselect(element)}
+    >
+      {@render face()}
+    </button>
+  {:else}
+    <span class="face">{@render face()}</span>
+  {/if}
 </li>
 
 <style>
   .cell {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto 1fr auto;
     min-height: 116px;
-    padding: 8px 8px 10px;
     border: 2px solid #fff;
     background: #000;
     color: #fff;
     order: var(--o); /* mobile: sit under the family heading (headings use inline order) */
     transition: background 0.15s, color 0.15s;
+  }
+
+  /* The inner face holds the cell's grid; it is a <button> when the cell is clickable. */
+  .face {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    padding: 8px 8px 10px;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+  }
+  button.face {
+    cursor: pointer;
+  }
+  button.face:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
   }
 
   .z {
@@ -86,17 +127,21 @@
   }
 
   /* Hover/focus invert, same gesture as the hero's link tiles. */
-  .cell:not(.dim):hover {
+  .cell:not(.dim):hover,
+  .cell:has(.face:focus-visible) {
     background: #fff;
     color: #000;
   }
-  .cell:not(.dim):hover .z {
+  .cell:not(.dim):hover .z,
+  .cell:has(.face:focus-visible) .z {
     color: #000;
   }
-  .cell:not(.dim):hover .logo {
+  .cell:not(.dim):hover .logo,
+  .cell:has(.face:focus-visible) .logo {
     filter: grayscale(1) invert(1);
   }
-  .cell:not(.dim):hover .logo.invert {
+  .cell:not(.dim):hover .logo.invert,
+  .cell:has(.face:focus-visible) .logo.invert {
     filter: brightness(0);
   }
 
@@ -111,6 +156,8 @@
       grid-row: var(--r);
       aspect-ratio: 1 / 1.3;
       min-height: 0;
+    }
+    .face {
       padding: 4px 3px;
     }
     .logo {
@@ -146,12 +193,13 @@
       overflow-wrap: break-word;
       hyphens: none;
     }
-    .cell:not(.dim):hover .name {
+    .cell:not(.dim):hover .name,
+    .cell:has(.face:focus-visible) .name {
       color: #000;
     }
 
     .dim {
-      display: grid;
+      display: block;
       border: 1px solid #2a2a28;
     }
     .dim .z,
@@ -176,8 +224,15 @@
     width: 72px;
     min-height: 0;
     aspect-ratio: 1 / 1.2;
-    padding: 4px 5px 5px;
     border: 2px solid #fff;
+  }
+  /* The element currently open in the modal, shown among its siblings. */
+  .cell.current {
+    border-style: dashed;
+    opacity: 0.5;
+  }
+  .compact .face {
+    padding: 4px 5px 5px;
   }
   .compact .z {
     font-size: 0.625rem;
@@ -210,7 +265,8 @@
     color: #9a9790;
     overflow-wrap: break-word;
   }
-  .compact:hover .name {
+  .compact:hover .name,
+  .compact:has(.face:focus-visible) .name {
     color: #000;
   }
 </style>

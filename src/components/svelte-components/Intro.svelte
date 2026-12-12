@@ -1,5 +1,6 @@
 <script>
   import socials from "../../data/socials.json";
+  import BohrAtom from "./BohrAtom.svelte";
 
   // Self-hosted constellation art lives in /public; respect the site's base path.
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -23,12 +24,16 @@
     </div>
 
     <div class="cell-bottom">
-      <h1
-        class="font-syne font-black leading-[0.88] tracking-tight text-white"
-        style="font-size: clamp(4.5rem, 19vw, 11rem);"
-      >
-        Jeo
-      </h1>
+      <div class="name-row">
+        <!-- Carbon (atomic number 6): 2 electrons in the first shell, 4 in the second. -->
+        <div class="atom" aria-hidden="true"><BohrAtom z={6} /></div>
+        <h1
+          class="font-syne font-black leading-[0.88] tracking-tight text-white"
+          style="font-size: clamp(4.5rem, 19vw, 11rem);"
+        >
+          Jeo
+        </h1>
+      </div>
 
       <div class="bar"></div>
 
@@ -121,6 +126,28 @@
 
   .cell-bottom {
     padding: 0 1.25rem 1.25rem;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  /* A quiet mark beside the name, no taller than its letters. */
+  .atom {
+    flex: none;
+    width: 4rem;
+    color: #fff;
+  }
+  @media (min-width: 640px) {
+    .name-row {
+      gap: 1rem;
+    }
+    .atom {
+      width: 7.75rem;
+      margin-top: 1rem;
+      align-self: flex-start;
+    }
   }
 
   .bar {
