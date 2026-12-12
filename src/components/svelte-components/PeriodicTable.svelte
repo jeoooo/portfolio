@@ -4,6 +4,9 @@
 
   const { families, gaps, elements } = table;
 
+  /** Called with the element when a shipped cell is clicked. */
+  let { onselect = undefined } = $props();
+
   // Mobile: one heading per family that has at least one lit element.
   const litCols = new Set(elements.filter((e) => e.lit).map((e) => e.col));
   const mobileHeadings = families.filter((f) => litCols.has(f.col));
@@ -35,7 +38,7 @@
     {/each}
 
     {#each elements as element (element.z)}
-      <ElementCell {element} />
+      <ElementCell {element} {onselect} />
     {/each}
   </ul>
 </div>

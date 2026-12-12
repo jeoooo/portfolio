@@ -1,4 +1,5 @@
 <script>
+  import ElementChips from "./ElementChips.svelte";
   import experience from "../../data/experience.json";
 </script>
 
@@ -27,6 +28,7 @@
             </ul>
           {/if}
         {/if}
+        <ElementChips names={exp.elements} />
       </div>
     {/each}
   </div>
