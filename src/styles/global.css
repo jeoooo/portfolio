@@ -12,13 +12,25 @@
   --color-main: #FFFFFF;
   --color-secondary: #000000;
 
-  /* Brand font — placeholder; swap @import below when final font is ready */
-  /* @import url('https://fonts.googleapis.com/css2?family=YourFont'); */
-  --brand-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+  /* Brand font: Helvetica Neue is the only typeface the site uses.
+     Fallbacks are Helvetica / Arial / the system sans, never a different design. */
+  /* TODO(fonts): Helvetica Neue is not imported yet, so browsers without it
+     installed (Windows, Android) currently render the Arial fallback. Self-host
+     the licensed Helvetica Neue files (woff2, weights 100/200/300/400/500/700)
+     in /public/fonts with @font-face rules here, then remove this TODO. */
+  --font-helvetica-neue: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --brand-font: var(--font-helvetica-neue);
+  --brand-font-mono: var(--font-helvetica-neue);
+  --brand-font-display: var(--font-helvetica-neue);
+
+  /* LEGACY fonts (previous brand typefaces). Kept for reference, not used by the
+     site. Their Google Fonts <link> in Head.astro is commented out; re-enable it
+     before using the .legacy-* classes below. */
+  --legacy-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --brand-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code",
+  --legacy-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code",
     "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  --brand-font-display: "Syne", var(--brand-font);
+  --legacy-font-display: "Syne", var(--legacy-font-sans);
 
   /* Typographic scale (base 16px) */
   --text-xs:   0.75rem;   /* 12px */
@@ -87,7 +99,19 @@ p {
 }
 
 /* ── Global Font Utility Classes ────────────────────────── */
-/* IBM Plex Sans */
+/* Helvetica Neue weights: 100 Thin, 200 UltraLight, 300 Light, 400 Regular,
+   500 Medium, 700 Bold. (There is no 600 or 900 face: browsers pick the nearest.) */
+.helvetica-neue-thin       { font-family: var(--font-helvetica-neue); font-weight: 100; font-style: normal; }
+.helvetica-neue-ultralight { font-family: var(--font-helvetica-neue); font-weight: 200; font-style: normal; }
+.helvetica-neue-light      { font-family: var(--font-helvetica-neue); font-weight: 300; font-style: normal; }
+.helvetica-neue-regular    { font-family: var(--font-helvetica-neue); font-weight: 400; font-style: normal; }
+.helvetica-neue-medium     { font-family: var(--font-helvetica-neue); font-weight: 500; font-style: normal; }
+.helvetica-neue-bold       { font-family: var(--font-helvetica-neue); font-weight: 700; font-style: normal; }
+
+/* The class names below predate Helvetica Neue. They are kept so existing markup
+   keeps working, and now resolve to Helvetica Neue at the same weights, because
+   they read --brand-font / --brand-font-mono / --brand-font-display. */
+/* former IBM Plex Sans classes */
 .ibm-plex-sans-thin            { font-family: var(--brand-font); font-weight: 100; font-style: normal; }
 .ibm-plex-sans-extralight      { font-family: var(--brand-font); font-weight: 200; font-style: normal; }
 .ibm-plex-sans-light           { font-family: var(--brand-font); font-weight: 300; font-style: normal; }
@@ -103,7 +127,7 @@ p {
 .ibm-plex-sans-semibold-italic { font-family: var(--brand-font); font-weight: 600; font-style: italic; }
 .ibm-plex-sans-bold-italic     { font-family: var(--brand-font); font-weight: 700; font-style: italic; }
 
-/* IBM Plex Mono */
+/* former IBM Plex Mono classes */
 .ibm-plex-mono-thin            { font-family: var(--brand-font-mono); font-weight: 100; font-style: normal; }
 .ibm-plex-mono-extralight      { font-family: var(--brand-font-mono); font-weight: 200; font-style: normal; }
 .ibm-plex-mono-light           { font-family: var(--brand-font-mono); font-weight: 300; font-style: normal; }
@@ -119,7 +143,12 @@ p {
 .ibm-plex-mono-semibold-italic { font-family: var(--brand-font-mono); font-weight: 600; font-style: italic; }
 .ibm-plex-mono-bold-italic     { font-family: var(--brand-font-mono); font-weight: 700; font-style: italic; }
 
-/* Syne display */
+/* former Syne display classes */
 .syne-400 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 400; font-style: normal; }
 .syne-600 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 600; font-style: normal; }
 .syne-800 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 800; font-style: normal; }
+
+/* ── Legacy fonts (opt-in, currently unused) ────────────── */
+.legacy-plex-sans    { font-family: var(--legacy-font-sans); }
+.legacy-plex-mono    { font-family: var(--legacy-font-mono); }
+.legacy-syne-display { font-family: var(--legacy-font-display); font-optical-sizing: auto; }
