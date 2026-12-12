@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "@astrojs/svelte": "^5.7.3",
     "@astrojs/tailwind": "^5.1.5",
     "astro": "^4.16.19",
@@ -20,6 +20,6 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-sans": "^5.2.8"
+    "@fontsource/ibm-plex-sans": "^5.3.1"
   }
 }
