@@ -1,5 +1,5 @@
 <script>
-  import TechIcon from "./TechIcon.svelte";
+  import ElementChips from "./ElementChips.svelte";
   import projects from "../../data/projects.json";
 </script>
 
@@ -24,11 +24,7 @@
           {project.description.long_description}
         </p>
 
-        <div class="flex flex-wrap gap-3 mt-4">
-          {#each project.techStack as tech (tech.name)}
-            <TechIcon name={tech.name} sizeClass="h-7 w-7" />
-          {/each}
-        </div>
+        <ElementChips names={project.elements} />
       </div>
     {/each}
   </div>

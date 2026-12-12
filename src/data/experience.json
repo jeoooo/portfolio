@@ -3,6 +3,7 @@
         "title": "Full Stack Engineer (Part-time)",
         "company": "SkyeDesk",
         "duration": "Jan 2026 – Jun 2026 · Australia, Remote",
+        "elements": ["Svelte", "PostgreSQL", "Stripe", "PocketBase", "Playwright", "Vitest", "Docker", "Terraform"],
         "responsibilities": {
             "roleDescription": [
                 "Built a sports academy platform end to end: public marketing site plus private athlete/admin portal (SvelteKit, PostgreSQL).",
@@ -17,6 +18,7 @@
         "title": "Software Developer",
         "company": "Ingenuity Software",
         "duration": "Feb 2024 – May 2026",
+        "elements": ["Next.js", "TypeScript", "Material UI", "React", "Tailwind CSS", "Sanity", "AWS", "React Native", "Expo", "Flutter"],
         "responsibilities": {
             "roleDescription": [
                 "Full Stack: Built a tournament management app with a real-time filtering leaderboard, inline admin editing with role-based APIs, and deeplinked shareable scorecards. Delivered 50+ PRs (Next.js 14, TypeScript, SWR, MUI v5).",
@@ -31,6 +33,7 @@
     {
         "title": "Freelance Software Engineer",
         "duration": "Jan 2023 – Jun 2026",
+        "elements": ["Flutter", "React", "Astro", "Svelte"],
         "responsibilities": {
             "roleDescription": [
                 "Owned and shipped full-stack mobile and web products, handling front-end, back-end, APIs, and deployment using Flutter, React, AstroJS, Svelte, and cloud hosting, reducing feature rollout time by ~30% and improving user experience.",
@@ -44,6 +47,7 @@
         "title": "Software Developer Intern",
         "company": "Infinity Hub",
         "duration": "March 2023 – May 2023",
+        "elements": ["React Native", "Laravel", "PHP"],
         "responsibilities": {
             "roleDescription": [
                 "Maintained a React Native consultancy app.",

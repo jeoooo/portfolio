@@ -4,7 +4,7 @@
    * - lit:  shipped with it (solid border, hover inverts)
    * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
    */
-  let { element } = $props();
+  let { element, compact = false } = $props();
 
   const lit = $derived(Boolean(element.lit));
 </script>
@@ -12,6 +12,7 @@
 <li
   class="cell"
   class:dim={!lit}
+  class:compact
   style="--c:{element.col};--r:{element.row};--o:{element.col}"
   aria-hidden={lit ? undefined : "true"}
 >
@@ -164,5 +165,52 @@
     .dim .sym {
       font-weight: 500;
     }
+  }
+
+  /* Compact: a small standalone chip (used under Experience / Projects entries).
+     Declared last so it wins over the table-placement rules above at every width. */
+  .cell.compact {
+    grid-column: auto;
+    grid-row: auto;
+    order: 0;
+    width: 72px;
+    min-height: 0;
+    aspect-ratio: 1 / 1.2;
+    padding: 4px 5px 5px;
+    border: 2px solid #fff;
+  }
+  .compact .z {
+    font-size: 0.625rem;
+    line-height: 1.3;
+  }
+  .compact .logo {
+    width: 12px;
+    height: 12px;
+  }
+  .compact .sym {
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .compact .sym[data-len="3"] {
+    font-size: 0.875rem;
+  }
+  .compact .sym[data-len="4"] {
+    font-size: 0.75rem;
+  }
+  .compact .name {
+    display: block;
+    align-self: end;
+    min-height: 0;
+    text-align: center;
+    font-family: var(--brand-font);
+    font-size: 0.5625rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #9a9790;
+    overflow-wrap: break-word;
+  }
+  .compact:hover .name {
+    color: #000;
   }
 </style>
