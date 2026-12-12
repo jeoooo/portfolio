@@ -1,0 +1,168 @@
+<script>
+  /**
+   * One cell of the periodic table of tools.
+   * - lit:  shipped with it (solid border, hover inverts)
+   * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
+   */
+  let { element } = $props();
+
+  const lit = $derived(Boolean(element.lit));
+</script>
+
+<li
+  class="cell"
+  class:dim={!lit}
+  style="--c:{element.col};--r:{element.row};--o:{element.col}"
+  aria-hidden={lit ? undefined : "true"}
+>
+  <span class="z ibm-plex-mono-regular">{element.z}</span>
+  <img
+    class="logo"
+    class:invert={element.invert}
+    src={element.icon}
+    alt=""
+    width="16"
+    height="16"
+    loading="lazy"
+    decoding="async"
+  />
+  <span class="sym font-syne" data-len={Math.min(element.symbol.length, 4)}>{element.symbol}</span>
+  <span class="name" class:long={element.name.length > 8}>{element.name}</span>
+</li>
+
+<style>
+  .cell {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    min-height: 116px;
+    padding: 8px 8px 10px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    order: var(--o); /* mobile: sit under the family heading (headings use inline order) */
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .z {
+    grid-area: 1 / 1;
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    color: #9a9790;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .logo {
+    grid-area: 1 / 2;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: grayscale(1);
+  }
+  /* Single-colour SVGs that ship dark: force them to white. */
+  .logo.invert {
+    filter: brightness(0) invert(1);
+  }
+
+  .sym {
+    grid-area: 2 / 1 / 3 / 3;
+    align-self: center;
+    justify-self: center;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .name {
+    grid-area: 3 / 1 / 4 / 3;
+    font-family: var(--brand-font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Hover/focus invert, same gesture as the hero's link tiles. */
+  .cell:not(.dim):hover {
+    background: #fff;
+    color: #000;
+  }
+  .cell:not(.dim):hover .z {
+    color: #000;
+  }
+  .cell:not(.dim):hover .logo {
+    filter: grayscale(1) invert(1);
+  }
+  .cell:not(.dim):hover .logo.invert {
+    filter: brightness(0);
+  }
+
+  /* Undiscovered: same cell, quieter. Mobile drops these entirely. */
+  .dim {
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    .cell {
+      grid-column: var(--c);
+      grid-row: var(--r);
+      aspect-ratio: 1 / 1.3;
+      min-height: 0;
+      padding: 4px 3px;
+    }
+    .logo {
+      width: 14px;
+      height: 14px;
+    }
+    /* Syne is wide: shrink the symbol as it gets longer so it stays inside the cell. */
+    .sym {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .sym[data-len="3"] {
+      font-size: 0.78rem;
+    }
+    .sym[data-len="4"] {
+      font-size: 0.66rem;
+    }
+    .name.long {
+      font-size: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .name {
+      display: block;
+      align-self: start;
+      min-height: 2.3em;
+      text-align: center;
+      font-family: var(--brand-font);
+      font-size: 0.625rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: #9a9790;
+      overflow-wrap: break-word;
+      hyphens: none;
+    }
+    .cell:not(.dim):hover .name {
+      color: #000;
+    }
+
+    .dim {
+      display: grid;
+      border: 1px solid #2a2a28;
+    }
+    .dim .z,
+    .dim .sym,
+    .dim .name {
+      color: rgba(154, 151, 144, 0.55);
+    }
+    .dim .logo {
+      opacity: 0.4;
+    }
+    .dim .sym {
+      font-weight: 500;
+    }
+  }
+</style>
