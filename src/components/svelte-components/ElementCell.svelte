@@ -215,58 +215,66 @@
     }
   }
 
-  /* Compact: a small standalone chip (used under Experience / Projects entries).
+  /* Compact: a standalone chip (Experience / Projects / modal family row).
+     Same anatomy and type scale as a desktop table cell, at a fixed size.
      Declared last so it wins over the table-placement rules above at every width. */
   .cell.compact {
     grid-column: auto;
     grid-row: auto;
     order: 0;
-    width: 72px;
+    display: block;
+    width: 64px;
     min-height: 0;
-    aspect-ratio: 1 / 1.2;
+    aspect-ratio: 1 / 1.3;
     border: 2px solid #fff;
   }
-  /* The element currently open in the modal, shown among its siblings. */
-  .cell.current {
-    border-style: dashed;
-    opacity: 0.5;
-  }
   .compact .face {
-    padding: 4px 5px 5px;
+    padding: 4px 3px;
   }
   .compact .z {
-    font-size: 0.625rem;
-    line-height: 1.3;
+    font-size: var(--text-xs);
+    line-height: 1.2;
   }
   .compact .logo {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
   }
   .compact .sym {
-    font-size: 1.125rem;
-    font-weight: 800;
+    font-size: 1.05rem;
+    font-weight: 700;
   }
   .compact .sym[data-len="3"] {
-    font-size: 0.875rem;
+    font-size: 0.78rem;
   }
   .compact .sym[data-len="4"] {
-    font-size: 0.75rem;
+    font-size: 0.66rem;
   }
   .compact .name {
     display: block;
-    align-self: end;
-    min-height: 0;
+    align-self: start;
+    min-height: 2.3em;
     text-align: center;
     font-family: var(--brand-font);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     text-transform: none;
     color: #9a9790;
     overflow-wrap: break-word;
+    hyphens: none;
+  }
+  .compact .name.long {
+    font-size: 0.5rem;
+    letter-spacing: -0.03em;
   }
   .compact:hover .name,
   .compact:has(.face:focus-visible) .name {
     color: #000;
+  }
+
+  /* The element currently open in the modal, shown among its siblings. */
+  .cell.current {
+    border-style: dashed;
+    opacity: 0.5;
   }
 </style>
