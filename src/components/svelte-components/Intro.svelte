@@ -108,7 +108,7 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.4;
+    opacity: 0.75;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
   }
