@@ -15,7 +15,8 @@
     aria-label="Periodic table cell for Jeo, atomic number 6, Software Engineer and Graphic Designer"
   >
     <div class="cell-top">
-      <span class="atomic-number" aria-hidden="true">6</span>
+      <!-- Carbon (atomic number 6): 2 electrons in the first shell, 4 in the second. -->
+      <span class="atomic-number" aria-hidden="true"><BohrAtom z={6} /></span>
       <p class="cell-role ibm-plex-mono-regular">Software Engineer — Graphic Designer</p>
     </div>
 
@@ -24,16 +25,12 @@
     </div>
 
     <div class="cell-bottom">
-      <div class="name-row">
-        <!-- Carbon (atomic number 6): 2 electrons in the first shell, 4 in the second. -->
-        <div class="atom" aria-hidden="true"><BohrAtom z={6} /></div>
-        <h1
-          class="font-syne font-extrabold leading-[0.88] tracking-tight text-white"
-          style="font-size: clamp(4.5rem, 19vw, 11rem);"
-        >
-          Jeo
-        </h1>
-      </div>
+      <h1
+        class="font-syne font-extrabold leading-[0.88] tracking-tight text-white"
+        style="font-size: clamp(4.5rem, 19vw, 11rem);"
+      >
+        Jeo
+      </h1>
 
       <div class="bar"></div>
 
@@ -89,10 +86,10 @@
     height: 4rem;
     background: #fff;
     color: #000;
-    font-family: var(--brand-font-display);
-    font-weight: 800;
-    font-size: 2.25rem;
-    line-height: 1;
+    padding: 0.25rem;
+    /* Ring strokes need more weight on the white tile than on black. */
+    --bohr-ring-opacity: 0.85;
+    --bohr-core-opacity: 0.9;
   }
 
   .cell-role {
@@ -128,28 +125,6 @@
     padding: 0 1.25rem 1.25rem;
   }
 
-  .name-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  /* A quiet mark beside the name, no taller than its letters. */
-  .atom {
-    flex: none;
-    width: 4rem;
-    color: #fff;
-  }
-  @media (min-width: 640px) {
-    .name-row {
-      gap: 1rem;
-    }
-    .atom {
-      width: 7.75rem;
-      margin-top: 1rem;
-      align-self: flex-start;
-    }
-  }
-
   .bar {
     height: 4px;
     width: 6rem;
@@ -161,7 +136,7 @@
     .atomic-number {
       width: 6rem;
       height: 6rem;
-      font-size: 3.5rem;
+      padding: 0.375rem;
     }
 
     .cell-role {
