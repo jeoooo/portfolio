@@ -133,6 +133,14 @@
   }
 
   @media (min-width: 640px) {
+    /* Keep the whole cell, bottom border included, inside the first screen: it stays
+       square on tall viewports and only shortens when the window is shorter than it. */
+    .cell {
+      /* fit-content would resolve to the full square here and defeat the cap, so use a
+         fixed floor that still holds the content. */
+      min-height: 38rem;
+      max-height: calc(100svh - 8rem);
+    }
     .atomic-number {
       width: 6rem;
       height: 6rem;
