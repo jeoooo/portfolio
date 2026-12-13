@@ -17,18 +17,18 @@ function slugFromFile(file: string): string {
   <body class="bg-black">
     <Navbar />
     <main class="pt-24">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t-2 border-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t-2 border-white">
         <p class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-2 ibm-plex-mono-regular">Writing</p>
-        <h1 class="font-black font-syne mb-16 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Blog</h1>
+        <h1 class="font-extrabold font-syne uppercase mb-16 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Blog</h1>
 
         <div class="divide-y divide-white">
           {allPosts.map((post) =>
             <a href={`/portfolio/blog/${slugFromFile(post.file)}`} class="group block py-10 hover:pl-4 transition-all duration-150">
               <p class="text-xs ibm-plex-mono-regular text-gray-400 mb-2">{post.frontmatter.date}</p>
-              <h2 class="text-2xl sm:text-3xl font-black font-syne text-white group-hover:underline mb-3 leading-tight">
+              <h2 class="text-2xl sm:text-3xl font-extrabold font-syne text-white group-hover:underline mb-3 leading-tight">
                 {post.frontmatter.title}
               </h2>
-              <p class="text-base ibm-plex-sans-regular text-gray-300 mb-4">
+              <p class="text-base ibm-plex-sans-regular text-gray-300 mb-4 max-w-3xl">
                 {post.frontmatter.description}
               </p>
               <div class="flex flex-wrap gap-2">

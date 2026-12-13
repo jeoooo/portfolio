@@ -7,6 +7,9 @@
    --color-secondary: #FFFFFF (background, negative space)
    ============================================================ */
 
+/* Helvetica Neue @font-face rules live in Head.astro: they need the site base path,
+   which a plain url() in this file does not get in dev. */
+
 :root {
   /* Color tokens */
   --color-main: #FFFFFF;
@@ -14,10 +17,8 @@
 
   /* Brand font: Helvetica Neue is the only typeface the site uses.
      Fallbacks are Helvetica / Arial / the system sans, never a different design. */
-  /* TODO(fonts): Helvetica Neue is not imported yet, so browsers without it
-     installed (Windows, Android) currently render the Arial fallback. Self-host
-     the licensed Helvetica Neue files (woff2, weights 100/200/300/400/500/700)
-     in /public/fonts with @font-face rules here, then remove this TODO. */
+  /* Self-hosted from /public/fonts via the @font-face rules in Head.astro, so it renders
+     the same on every platform; the fallbacks only cover the swap period. */
   --font-helvetica-neue: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --brand-font: var(--font-helvetica-neue);
   --brand-font-mono: var(--font-helvetica-neue);
@@ -99,14 +100,16 @@ p {
 }
 
 /* ── Global Font Utility Classes ────────────────────────── */
-/* Helvetica Neue weights: 100 Thin, 200 UltraLight, 300 Light, 400 Regular,
-   500 Medium, 700 Bold. (There is no 600 or 900 face: browsers pick the nearest.) */
-.helvetica-neue-thin       { font-family: var(--font-helvetica-neue); font-weight: 100; font-style: normal; }
-.helvetica-neue-ultralight { font-family: var(--font-helvetica-neue); font-weight: 200; font-style: normal; }
+/* Helvetica Neue weights: 100 UltraLight, 200 Thin, 300 Light, 400 Regular,
+   500 Medium, 700 Bold, 800 Heavy. Heavy is the heaviest weight in use; the Black
+   face is not loaded, so a 900 request falls back to Heavy. */
+.helvetica-neue-ultralight { font-family: var(--font-helvetica-neue); font-weight: 100; font-style: normal; }
+.helvetica-neue-thin       { font-family: var(--font-helvetica-neue); font-weight: 200; font-style: normal; }
 .helvetica-neue-light      { font-family: var(--font-helvetica-neue); font-weight: 300; font-style: normal; }
 .helvetica-neue-regular    { font-family: var(--font-helvetica-neue); font-weight: 400; font-style: normal; }
 .helvetica-neue-medium     { font-family: var(--font-helvetica-neue); font-weight: 500; font-style: normal; }
 .helvetica-neue-bold       { font-family: var(--font-helvetica-neue); font-weight: 700; font-style: normal; }
+.helvetica-neue-heavy      { font-family: var(--font-helvetica-neue); font-weight: 800; font-style: normal; }
 
 /* The class names below predate Helvetica Neue. They are kept so existing markup
    keeps working, and now resolve to Helvetica Neue at the same weights, because

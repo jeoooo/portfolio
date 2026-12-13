@@ -5,6 +5,7 @@
    * Bohr model of an atom: a nucleus, one ring per electron shell, electrons on the rings.
    * Pass either an atomic number (`z`, shells looked up) or explicit `shells`.
    * Sized by its container (width: 100%); colour follows `currentColor`.
+   * Ring contrast can be raised with --bohr-ring-opacity / --bohr-core-opacity (default 0.35 / 0.5).
    */
   let { z = 1, shells = undefined, label = undefined, animate = true } = $props();
 
@@ -31,9 +32,9 @@
 
 <svg class="bohr" class:animate viewBox="0 0 200 200" role="img" aria-label={description}>
   <circle cx="100" cy="100" r="9" fill="currentColor" />
-  <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor" stroke-opacity="0.5" />
+  <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor" style="stroke-opacity: var(--bohr-core-opacity, 0.5)" />
   {#each rings as ring, i (i)}
-    <circle cx="100" cy="100" r={ring.r} fill="none" stroke="currentColor" stroke-opacity="0.35" />
+    <circle cx="100" cy="100" r={ring.r} fill="none" stroke="currentColor" style="stroke-opacity: var(--bohr-ring-opacity, 0.35)" />
     <g
       class="shell"
       class:reverse={ring.reverse}

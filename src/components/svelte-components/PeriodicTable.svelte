@@ -59,7 +59,7 @@
     padding: 2rem 0 0.5rem;
     border-top: 1px solid #fff;
     font-size: var(--text-2xl);
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.25;
   }
   .family-heading:first-child {

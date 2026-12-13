@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Licensed Helvetica Neue source files (only the converted .woff2 files are committed)
+public/fonts/*.otf
+public/fonts/*.ttf
+public/fonts/*Black*.woff2

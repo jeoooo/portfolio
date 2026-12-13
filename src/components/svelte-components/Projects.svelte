@@ -3,14 +3,14 @@
   import projects from "../../data/projects.json";
 </script>
 
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white overflow-x-hidden">
-  <h2 class="font-black font-syne mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Projects</h2>
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white overflow-x-hidden">
+  <h2 class="font-extrabold font-syne uppercase mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Projects</h2>
 
   <div class="border-l-2 border-white pl-6 sm:pl-10 space-y-16">
     {#each projects.filter(p => p.shown !== false) as project (project.title)}
-      <div class="relative">
+      <div class="relative max-w-3xl">
         <div class="absolute -left-[29px] sm:-left-[41px] top-2 w-3 h-3 bg-white"></div>
-        <h3 class="text-2xl sm:text-3xl font-black font-syne leading-tight">{project.title}</h3>
+        <h3 class="text-2xl sm:text-3xl font-extrabold font-syne leading-tight">{project.title}</h3>
         <p class="text-base ibm-plex-sans-bold mt-2 mb-1">{project.description.short_description}</p>
 
         {#if project.websiteLink}

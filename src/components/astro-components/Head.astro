@@ -1,5 +1,22 @@
 ---
 import '../../styles/global.css';
+
+// Helvetica Neue, self-hosted from /public/fonts. Weights follow each file's measured
+// stroke thickness. URLs include the site base path (needed in dev and production).
+const fontBase = import.meta.env.BASE_URL.replace(/\/$/, "") + "/fonts";
+const faces = [
+  ["UltraLight", 100, "normal"], ["Thin", 200, "normal"], ["Light", 300, "normal"],
+  ["Roman", 400, "normal"], ["Medium", 500, "normal"], ["Bold", 700, "normal"],
+  ["Heavy", 800, "normal"],
+  ["UltraLightItalic", 100, "italic"], ["ThinItalic", 200, "italic"], ["LightItalic", 300, "italic"],
+  ["Italic", 400, "italic"], ["MediumItalic", 500, "italic"], ["BoldItalic", 700, "italic"],
+  ["HeavyItalic", 800, "italic"],
+];
+const fontFaceCss = faces
+  .map(([file, weight, style]) =>
+    `@font-face{font-family:"Helvetica Neue";src:url("${fontBase}/HelveticaNeue${file}.woff2") format("woff2");font-weight:${weight};font-style:${style};font-display:swap}`)
+  .join("\n");
+
 ---
 
 <meta charset="utf-8" />
@@ -19,11 +36,12 @@ import '../../styles/global.css';
 <!-- Font Awesome icons -->
 <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
 
-<!-- Fonts: the site uses Helvetica Neue only.
-     TODO(fonts): Helvetica Neue is not imported yet; it only renders where it is installed
-     (macOS/iOS), elsewhere the Arial fallback shows. Add the self-hosted @font-face files
-     (see global.css) and a <link rel="preload" as="font" type="font/woff2" crossorigin> for
-     the Regular and Bold files here. -->
+<!-- Fonts: the site uses Helvetica Neue only, self-hosted (@font-face rules in global.css).
+     The two weights used above the fold are preloaded. -->
+<link rel="preload" as="font" type="font/woff2" href={`${fontBase}/HelveticaNeueRoman.woff2`} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={`${fontBase}/HelveticaNeueHeavy.woff2`} crossorigin />
+<style is:inline set:html={fontFaceCss}></style>
+
 <!-- LEGACY fonts (IBM Plex Sans/Mono + Syne), no longer used. Uncomment to use the .legacy-* classes:
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

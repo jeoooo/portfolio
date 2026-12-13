@@ -43,11 +43,11 @@ const { title, description, date, categories = [] } = frontmatter;
   <body class="bg-black">
     <Navbar />
     <main class="pt-24 pb-24">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t-2 border-white pt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t-2 border-white pt-16">
 
         <!-- Title -->
         {title && (
-          <h1 class="font-syne font-black text-white leading-tight mb-6"
+          <h1 class="font-syne font-extrabold text-white leading-tight mb-6"
               style="font-size: clamp(2rem, 6vw, 4rem);">
             {title}
           </h1>
@@ -64,11 +64,11 @@ const { title, description, date, categories = [] } = frontmatter;
         </div>
 
         {description && (
-          <p class="text-lg ibm-plex-sans-regular text-gray-300 mb-10 max-w-2xl">{description}</p>
+          <p class="text-lg ibm-plex-sans-regular text-gray-300 mb-10 max-w-3xl">{description}</p>
         )}
 
         <div class="border-t border-white/20 pt-10">
-          <article>
+          <article class="max-w-3xl">
             <slot />
           </article>
         </div>

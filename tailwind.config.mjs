@@ -8,8 +8,6 @@ export default {
         'swiss-white': '#FFFFFF',
       },
       fontFamily: {
-        // TODO(fonts): Helvetica Neue is not imported yet (see global.css), so
-        // these currently fall back to Helvetica / Arial where it isn't installed.
         // Helvetica Neue is the only typeface in use. Every Tailwind family
         // (including the default sans and mono) resolves to it.
         sans:            ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
