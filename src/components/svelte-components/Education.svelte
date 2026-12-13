@@ -3,13 +3,13 @@
 </script>
 
 <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white overflow-x-hidden">
-  <h2 class="font-black font-syne mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Education</h2>
+  <h2 class="font-extrabold font-syne uppercase mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Education</h2>
 
   <div class="border-l-2 border-white pl-6 sm:pl-10 space-y-12">
     {#each education as edu (edu.degree)}
       <div class="relative">
         <div class="absolute -left-[29px] sm:-left-[41px] top-2 w-3 h-3 bg-white"></div>
-        <h3 class="text-2xl sm:text-3xl font-black font-syne leading-tight">{edu.institution}</h3>
+        <h3 class="text-2xl sm:text-3xl font-extrabold font-syne leading-tight">{edu.institution}</h3>
         <p class="text-base sm:text-lg ibm-plex-sans-bold mt-1">{edu.degree}</p>
         <p class="text-sm ibm-plex-mono-regular text-gray-400 mt-1 mb-4">{edu.duration}</p>
 

@@ -28,7 +28,7 @@
         <!-- Carbon (atomic number 6): 2 electrons in the first shell, 4 in the second. -->
         <div class="atom" aria-hidden="true"><BohrAtom z={6} /></div>
         <h1
-          class="font-syne font-black leading-[0.88] tracking-tight text-white"
+          class="font-syne font-extrabold leading-[0.88] tracking-tight text-white"
           style="font-size: clamp(4.5rem, 19vw, 11rem);"
         >
           Jeo
