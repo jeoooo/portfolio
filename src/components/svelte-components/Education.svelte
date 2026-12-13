@@ -2,12 +2,12 @@
   import education from "../../data/education.json";
 </script>
 
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white overflow-x-hidden">
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white overflow-x-hidden">
   <h2 class="font-extrabold font-syne uppercase mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Education</h2>
 
   <div class="border-l-2 border-white pl-6 sm:pl-10 space-y-12">
     {#each education as edu (edu.degree)}
-      <div class="relative">
+      <div class="relative max-w-3xl">
         <div class="absolute -left-[29px] sm:-left-[41px] top-2 w-3 h-3 bg-white"></div>
         <h3 class="text-2xl sm:text-3xl font-extrabold font-syne leading-tight">{edu.institution}</h3>
         <p class="text-base sm:text-lg ibm-plex-sans-bold mt-1">{edu.degree}</p>
