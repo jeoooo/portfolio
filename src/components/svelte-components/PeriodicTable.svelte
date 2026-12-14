@@ -96,7 +96,7 @@
 
     .table {
       grid-template-columns: repeat(18, 1fr);
-      grid-template-rows: auto repeat(7, auto) 20px repeat(2, auto);
+      grid-template-rows: auto repeat(7, auto) 20px repeat(3, auto);
       gap: 4px;
     }
 
