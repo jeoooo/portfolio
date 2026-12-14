@@ -12,7 +12,7 @@
 <li
   class="cell"
   class:dim={!lit}
-  style="--c:{element.col};--r:{element.row};--o:{element.col}"
+  style="--c:{element.col};--r:{element.row};--o:{element.family ?? element.col}"
   aria-hidden={lit ? undefined : "true"}
 >
   <span class="z ibm-plex-mono-regular">{element.z}</span>
