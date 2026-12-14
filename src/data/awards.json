@@ -1,29 +1,31 @@
 {
-    "awardsCompetitions": [
-        "CHAMPION - IT Olympiad 2020 - Programming Competition",
-        "1ST RUNNER-UP - CET Technofair 2020 - Programming Competition",
-        "CONTESTANT - SMART Innovation Generation Season 3",
-        "PARTICIPANT - IT Olympiad 2023 - Quiz Bowl Competition"
+    "awards": [
+        { "year": "2023", "role": "Participant", "event": "IT Olympiad 2023", "detail": "Quiz Bowl Competition" },
+        { "year": "2023", "role": "Contestant", "event": "SMART Innovation Generation Season 3" },
+        { "year": "2020", "role": "Champion", "event": "IT Olympiad 2020", "detail": "Programming Competition" },
+        { "year": "2020", "role": "1st Runner-up", "event": "CET Technofair 2020", "detail": "Programming Competition" }
     ],
-    "conferences": [
-        "PRESENTER - HCDC International Research Congress 2023",
-        "PRESENTER - HCDC CET TechnoFair 2023: Conversazione Research Presentation"
+    "volunteering": [
+        { "period": "2026 – Present", "ongoing": true, "role": "Volunteer", "event": "WebDavao", "detail": "Formerly PWA Pilipinas Davao" },
+        { "period": "2024 – Present", "ongoing": true, "role": "Volunteer", "event": "Google Developer Group Davao" },
+        { "period": "Aug – Nov 2024", "role": "Volunteer", "event": "AWS Community Day Davao 2024" }
     ],
     "talks": [
-        { "event": "HCDC Tech Talk 1.0", "organizer": "HCDC Information Technology Society", "date": "January 2025", "url": "https://www.facebook.com/hcdcits/posts/pfbid02M3WofW7iPnie83hDe38EpDR3e3umnFSsT1SYVjW9hciqTUa8cut4ixcUQh82aWRdl" },
-        { "event": "Skill Up September", "organizer": "PWA Pilipinas Davao", "date": "September 2024", "url": "https://www.facebook.com/pwapilipinasdavao/posts/pfbid02H13JnNhbBdCfepUpJefnfxK5ANjazwuThUcgyBGrL8B7HVCd3wrTFuzji2LrZZtZl" }
+        { "date": "Jan 2025", "role": "Speaker", "event": "HCDC Tech Talk 1.0", "organizer": "HCDC Information Technology Society", "url": "https://www.facebook.com/hcdcits/posts/pfbid02M3WofW7iPnie83hDe38EpDR3e3umnFSsT1SYVjW9hciqTUa8cut4ixcUQh82aWRdl" },
+        { "date": "Sep 2024", "role": "Speaker", "event": "Skill Up September", "organizer": "PWA Pilipinas Davao (now WebDavao)", "url": "https://www.facebook.com/pwapilipinasdavao/posts/pfbid02H13JnNhbBdCfepUpJefnfxK5ANjazwuThUcgyBGrL8B7HVCd3wrTFuzji2LrZZtZl" }
     ],
-    "seminarsAttended": [
-        "Google Developer Group Davao, Impact the Future: International Womens Day 2024",
-        "Google I/O Extended Davao 2023",
-        "SMART INNOVATION GENERATION SEASON 3 - InnoGen 3.0 Phase 1 Lecture Series - Design Thinking & Ideation",
-        "SMART INNOVATION GENERATION SEASON 3 - InnoGen 3.0 Phase 1 Lecture Series - Writing and Designing your Proposal.",
-        "Smooth Like Flutter!: Exploring Cross-Platform App Development",
-        "Interfacing with Arduino",
-        "GDSC Mindanao: Technological Empowerment Across an Archipelago Event",
-        "AWS Community Day Davao 2024 - Volunteer",
-        "Google DevFest 2024",
-        "HCDC TechTalk 2024 - Speaker",
-        "Google Build With AI 2025"
+    "conferencesSeminars": [
+        { "year": "2025", "role": "Attendee", "event": "Google Build With AI 2025" },
+        { "year": "2024", "role": "Speaker", "event": "HCDC TechTalk 2024" },
+        { "year": "2024", "role": "Attendee", "event": "Google Developer Group Davao, Impact the Future: International Womens Day 2024" },
+        { "year": "2024", "role": "Attendee", "event": "Google DevFest 2024" },
+        { "year": "2023", "role": "Presenter", "event": "HCDC International Research Congress 2023" },
+        { "year": "2023", "role": "Presenter", "event": "HCDC CET TechnoFair 2023: Conversazione Research Presentation" },
+        { "year": "2023", "role": "Attendee", "event": "Google I/O Extended Davao 2023" },
+        { "year": "2023", "role": "Attendee", "event": "SMART INNOVATION GENERATION SEASON 3 - InnoGen 3.0 Phase 1 Lecture Series - Design Thinking & Ideation" },
+        { "year": "2023", "role": "Attendee", "event": "SMART INNOVATION GENERATION SEASON 3 - InnoGen 3.0 Phase 1 Lecture Series - Writing and Designing your Proposal" },
+        { "year": "2023", "role": "Attendee", "event": "Smooth Like Flutter!: Exploring Cross-Platform App Development" },
+        { "year": "2023", "role": "Attendee", "event": "Interfacing with Arduino" },
+        { "year": "2023", "role": "Attendee", "event": "GDSC Mindanao: Technological Empowerment Across an Archipelago Event" }
     ]
 }
