@@ -141,6 +141,7 @@
     {"z": 115, "symbol": "NET", "name": ".NET", "col": 15, "row": 8, "icon": "https://cdn.simpleicons.org/dotnet/fff", "lit": true},
     {"z": 116, "symbol": "Sup", "name": "Supabase", "col": 16, "row": 8, "icon": "https://cdn.simpleicons.org/supabase/fff", "lit": true},
     {"z": 117, "symbol": "Kt", "name": "Kotlin", "col": 17, "row": 8, "icon": "https://cdn.simpleicons.org/kotlin/fff", "lit": true},
-    {"z": 118, "symbol": "Ar", "name": "Arduino", "col": 18, "row": 8, "icon": "https://cdn.simpleicons.org/arduino/fff", "lit": true}
+    {"z": 118, "symbol": "Ar", "name": "Arduino", "col": 18, "row": 8, "icon": "https://cdn.simpleicons.org/arduino/fff", "lit": true},
+    {"z": 119, "symbol": "Mb", "name": "Mapbox", "col": 13, "row": 2, "icon": "https://cdn.simpleicons.org/mapbox/fff", "lit": true}
   ]
 }
