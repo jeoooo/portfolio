@@ -8,7 +8,7 @@
   let { onselect = undefined } = $props();
 
   // Mobile: one heading per family that has at least one lit element.
-  const litCols = new Set(elements.filter((e) => e.lit).map((e) => e.col));
+  const litCols = new Set(elements.filter((e) => e.lit).map((e) => e.family ?? e.col));
   const mobileHeadings = families.filter((f) => litCols.has(f.col));
 </script>
 
@@ -96,7 +96,7 @@
 
     .table {
       grid-template-columns: repeat(18, 1fr);
-      grid-template-rows: auto repeat(7, auto) 20px repeat(4, auto);
+      grid-template-rows: auto repeat(7, auto) 20px repeat(3, auto);
       gap: 4px;
     }
 

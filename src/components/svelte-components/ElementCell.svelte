@@ -34,7 +34,7 @@
   class:interactive
   class:current
   aria-current={current ? "true" : undefined}
-  style="--c:{element.col};--r:{element.row};--o:{element.col}"
+  style="--c:{element.col};--r:{element.row};--o:{element.family ?? element.col}"
   aria-hidden={lit ? undefined : "true"}
 >
   {#if interactive}
