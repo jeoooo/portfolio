@@ -11,6 +11,25 @@
         "techStack": [
             { "name": "Pocketbase", "color": "#fff" },
             { "name": "arduino", "color": "#fff" }
+        ],
+        "pitch": "Arduino library that connects microcontrollers to PocketBase",
+        "summary": "An open-source Arduino library that lets any board talk to PocketBase, a backend with an embedded SQLite database, real-time subscriptions, built-in authentication, an admin dashboard and a REST-style API. Developers get real-time data and auth on their devices without building the plumbing themselves.",
+        "badges": [
+            {
+                "label": "★ 22 GitHub stars",
+                "solid": true,
+                "plain": true
+            },
+            {
+                "label": "Arduino Library Manager"
+            },
+            {
+                "label": "Open source"
+            }
+        ],
+        "highlights": [
+            "Published in the **Arduino Library Manager**",
+            "Real-time data processing and communication from Arduino devices"
         ]
     },
     {
@@ -26,6 +45,24 @@
             { "name": "dotnet", "color": "#fff" },
             { "name": "csharp", "color": "#fff" },
             { "name": "postgresql", "color": "#fff" }
+        ],
+        "pitch": "Full REST API for a college student system: auth, enrollment, grades and billing",
+        "summary": "A comprehensive REST API for a college student management system, built with .NET and ASP.NET Core. It covers JWT authentication for student and admin roles, course registration that enforces capacity and enrollment windows, grades and transcripts on the Philippine GPA scale, and billing with invoice generation and payment tracking.",
+        "badges": [
+            {
+                "label": "JWT auth"
+            },
+            {
+                "label": "Concurrency-safe"
+            },
+            {
+                "label": "Idempotent billing"
+            }
+        ],
+        "highlights": [
+            "Clean **layered architecture** — Controllers → Services → AppDbContext, with DTOs at the boundaries",
+            "**Concurrency-safe enrollment** using row-level locking",
+            "**Idempotent invoice generation**"
         ]
     },
     {
@@ -42,6 +79,24 @@
             { "name": "fastapi", "color": "#fff" },
             { "name": "postgresql", "color": "#fff" },
             { "name": "docker", "color": "#fff" }
+        ],
+        "pitch": "Scores resumes against job descriptions and returns structured analysis",
+        "summary": "A FastAPI service that evaluates how well a resume matches a job description. It returns structured analysis — match scores, matched and missing skills, and gaps — and accepts plain-text or PDF resumes.",
+        "badges": [
+            {
+                "label": "SHA-256 caching"
+            },
+            {
+                "label": "JSONB"
+            },
+            {
+                "label": "Swappable LLM"
+            }
+        ],
+        "highlights": [
+            "**SHA-256 result caching** avoids redundant LLM calls",
+            "Analyses stored in PostgreSQL as **JSONB**",
+            "**Swappable LLM provider** interface, with JSON validation, retry logic and input truncation to handle model output defensively"
         ]
     },
     {
@@ -56,6 +111,20 @@
             { "name": "react", "color": "#fff" },
             { "name": "tanstack", "color": "#fff" },
             { "name": "firebase", "color": "#fff" }
+        ],
+        "pitch": "Open-source POS and merch store for GDG Davao",
+        "summary": "An open-source point-of-sale and merchandise storefront built for GDG Davao. A TanStack-powered frontend with Firebase auth and real-time data helps the community manage merch sales and inventory at events and meetups.",
+        "badges": [
+            {
+                "label": "In development",
+                "solid": true
+            },
+            {
+                "label": "Open source"
+            }
+        ],
+        "highlights": [
+            "Built to manage merch sales and inventory at community events and meetups"
         ]
     },
     {
@@ -72,6 +141,24 @@
             { "name": "django", "color": "#fff" },
             { "name": "postgresql", "color": "#fff" },
             { "name": "docker", "color": "#fff" }
+        ],
+        "pitch": "Role-based REST API for colleges, departments, courses and enrollments",
+        "summary": "A REST API built with Django and Django REST Framework for managing colleges, departments, courses and student enrollments. A custom role-based user model separates admins, faculty and students.",
+        "badges": [
+            {
+                "label": "Swagger docs"
+            },
+            {
+                "label": "Tested"
+            },
+            {
+                "label": "Docker"
+            }
+        ],
+        "highlights": [
+            "Auto-generated **Swagger documentation**",
+            "**Unit and integration test suite**",
+            "**Containerized with Docker** for consistent deployment"
         ]
     },
     {
@@ -88,6 +175,24 @@
             { "name": "django", "color": "#fff" },
             { "name": "postgresql", "color": "#fff" },
             { "name": "docker", "color": "#fff" }
+        ],
+        "pitch": "REST backend for a hackathon platform",
+        "summary": "A REST backend for a hackathon platform, built with Django and Django REST Framework. Authentication runs through django-allauth, and PostgreSQL backs the data.",
+        "badges": [
+            {
+                "label": "OpenAPI docs"
+            },
+            {
+                "label": "pytest"
+            },
+            {
+                "label": "Docker"
+            }
+        ],
+        "highlights": [
+            "Auto-generated **OpenAPI docs** via drf-spectacular",
+            "**pytest suite** for reliability",
+            "Runs entirely in **Docker**"
         ]
     },
     {
@@ -104,6 +209,21 @@
             { "name": "Svelte", "color": "#fff" },
             { "name": "Typescript", "color": "#fff" },
             { "name": "tailwindcss", "color": "#fff" }
+        ],
+        "pitch": "Anime browsing site built on Svelte and the Jikan API",
+        "summary": "A feature-rich anime website that combines Svelte with the Jikan API. It recreates the MyAnimeList browsing experience as a web app for exploring anime and other otaku content. Currently under maintenance while it is updated for changes to the Jikan API.",
+        "badges": [
+            {
+                "label": "Complete",
+                "solid": true
+            },
+            {
+                "label": "Under maintenance",
+                "dashed": true
+            }
+        ],
+        "highlights": [
+            "Designed in **Figma**, built in **Svelte + TypeScript**"
         ]
     },
     {
@@ -121,6 +241,21 @@
             { "name": "Pocketbase", "color": "#fff" },
             { "name": "tailwindcss", "color": "#fff" },
             { "name": "Typescript", "color": "#fff" }
+        ],
+        "pitch": "Live uptime status page for key student websites in Davao City",
+        "summary": "An unofficial, open-source status page that monitors the availability of critical educational websites in Davao City, giving students real-time uptime information for a smoother online-learning experience.",
+        "badges": [
+            {
+                "label": "Open source"
+            },
+            {
+                "label": "Successor to HCDC True Site"
+            }
+        ],
+        "highlights": [
+            "**Open source** and community-minded",
+            "Successor to **HCDC True Site**",
+            "Built with Svelte and PocketBase"
         ]
     },
     {
@@ -137,6 +272,19 @@
             { "name": "Svelte", "color": "#fff" },
             { "name": "tailwindcss", "color": "#fff" },
             { "name": "Typescript", "color": "#fff" }
+        ],
+        "pitch": "Uptime status page for Holy Cross of Davao College websites",
+        "summary": "An unofficial, open-source status page that monitors the uptime of key Holy Cross of Davao College websites. Written in Svelte, with SvelteKit as the meta-framework.",
+        "badges": [
+            {
+                "label": "Open source"
+            },
+            {
+                "label": "Predecessor of DESTINY"
+            }
+        ],
+        "highlights": [
+            "Predecessor of **Project DESTINY**"
         ]
     },
     {
@@ -155,6 +303,24 @@
             { "name": "mapbox", "color": "#fff" },
             { "name": "firebase", "color": "#fff" },
             { "name": "mqtt", "color": "#fff" }
+        ],
+        "pitch": "Android app for firefighters: IoT fire detection and real-time coordination",
+        "summary": "An Android app for firefighters that uses IoT for early fire detection and Firebase for real-time data processing. Mapbox provides precise navigation, and SMS capabilities send automated notifications — improving coordination and communication across firefighting teams and speeding up emergency response.",
+        "badges": [
+            {
+                "label": "IoT"
+            },
+            {
+                "label": "Mapbox"
+            },
+            {
+                "label": "SMS alerts"
+            }
+        ],
+        "highlights": [
+            "**IoT-based** early fire detection",
+            "**Mapbox** navigation and automated **SMS** alerts",
+            "Written in **Java and Kotlin**"
         ]
     },
     {
