@@ -1,59 +1,278 @@
 <script>
   import awards from "../../data/awards.json";
+  import Icon from "./Icon.svelte";
+
+  // Conferences & seminars, grouped by year (the data is already newest first).
+  const confByYear = [];
+  for (const item of awards.conferencesSeminars) {
+    const last = confByYear[confByYear.length - 1];
+    if (last && last.year === item.year) last.items.push(item);
+    else confByYear.push({ year: item.year, items: [item] });
+  }
+
+  // Role icon for the conferences list: attendance is muted, active roles are bright.
+  const roleIcon = { Presenter: "presentation", Speaker: "microphone", Attendee: "ticket" };
+
+  // Half-circle geometry strip: a = quarter-circle (corner), h = half-circle, s = square.
+  // Tones: default white, m = grey, r = rule grey.
+  const pattern = [
+    "a", "d", "h m", "s r", "b", "c", "s m", "a",
+    "s m", "b", "c", "a", "h", "d r", "b", "h m",
+  ];
 </script>
 
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white">
-  <h2 class="font-extrabold font-syne uppercase mb-8 sm:mb-16 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Awards &amp; Certs</h2>
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 border-t-2 border-white">
+  <div class="pat" aria-hidden="true">
+    {#each pattern as shape, i (i)}<i class={shape}></i>{/each}
+  </div>
 
-  <div class="space-y-0">
-    <div class="grid sm:grid-cols-[180px,1fr] gap-4 sm:gap-12 border-t border-white/20 py-8">
-      <p class="text-xs uppercase tracking-widest text-gray-400 ibm-plex-mono-regular sm:pt-1">
-        Awards &amp;<br class="hidden sm:block" />Competitions
-      </p>
-      <ul class="space-y-3">
-        {#each awards.awardsCompetitions as award}
-          <li class="text-base ibm-plex-sans-regular text-white leading-relaxed">{award}</li>
-        {/each}
-      </ul>
-    </div>
+  <h2 class="font-extrabold font-syne uppercase mt-8 mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">Awards &amp; Certs</h2>
 
-    <div class="grid sm:grid-cols-[180px,1fr] gap-4 sm:gap-12 border-t border-white/20 py-8">
-      <p class="text-xs uppercase tracking-widest text-gray-400 ibm-plex-mono-regular sm:pt-1">
-        Conferences
-      </p>
-      <ul class="space-y-3">
-        {#each awards.conferences as conference}
-          <li class="text-base ibm-plex-sans-regular text-white leading-relaxed">{conference}</li>
+  <div class="grid lg:grid-cols-2 gap-x-12 gap-y-6 items-stretch">
+    <!-- Awards -->
+    <details class="acc" open>
+      <summary>
+        <span class="box" aria-hidden="true"></span>
+        <Icon name="trophy" size={16} />
+        <span>Awards</span>
+        <span class="count">{awards.awards.length}</span>
+      </summary>
+      <div class="rows">
+        {#each awards.awards as item (item.event + item.role)}
+          <div class="row">
+            <span class="when">{item.year}</span>
+            <span>
+              <b class="role">{item.role}</b>
+              {item.event}
+              {#if item.detail}<em>{item.detail}</em>{/if}
+            </span>
+          </div>
         {/each}
-      </ul>
-    </div>
+      </div>
+    </details>
 
-    <div class="grid sm:grid-cols-[180px,1fr] gap-4 sm:gap-12 border-t border-white/20 py-8">
-      <p class="text-xs uppercase tracking-widest text-gray-400 ibm-plex-mono-regular sm:pt-1">
-        Talks
-      </p>
-      <ul class="space-y-4">
-        {#each awards.talks as talk}
-          <li class="text-base ibm-plex-sans-regular text-white leading-relaxed">
-            <a href={talk.url} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
-              {talk.event}
-            </a>
-            <span class="text-gray-400"> — {talk.organizer}</span>
-            <span class="block text-xs ibm-plex-mono-regular text-gray-500 mt-0.5">{talk.date}</span>
-          </li>
+    <!-- Volunteering -->
+    <details class="acc" open>
+      <summary>
+        <span class="box" aria-hidden="true"></span>
+        <Icon name="heart-handshake" size={16} />
+        <span>Volunteering</span>
+        <span class="count">{awards.volunteering.length}</span>
+      </summary>
+      <div class="rows">
+        {#each awards.volunteering as item (item.event + item.period)}
+          <div class="row">
+            <span class="when">
+              {item.period}
+              {#if item.ongoing}<span class="ongoing">Ongoing</span>{/if}
+            </span>
+            <span>
+              <b class="role">{item.role}</b>
+              {item.event}
+              {#if item.detail}<em>{item.detail}</em>{/if}
+            </span>
+          </div>
         {/each}
-      </ul>
-    </div>
+      </div>
+    </details>
 
-    <div class="grid sm:grid-cols-[180px,1fr] gap-4 sm:gap-12 border-t border-white/20 py-8">
-      <p class="text-xs uppercase tracking-widest text-gray-400 ibm-plex-mono-regular sm:pt-1">
-        Seminars
-      </p>
-      <ul class="space-y-3">
-        {#each awards.seminarsAttended as seminar}
-          <li class="text-base ibm-plex-sans-regular text-white leading-relaxed">{seminar}</li>
+    <!-- Talks -->
+    <details class="acc">
+      <summary>
+        <span class="box" aria-hidden="true"></span>
+        <Icon name="microphone" size={16} />
+        <span>Talks</span>
+        <span class="count">{awards.talks.length}</span>
+      </summary>
+      <div class="rows">
+        {#each awards.talks as talk (talk.event)}
+          <div class="row">
+            <span class="when">{talk.date}</span>
+            <span>
+              <b class="role">{talk.role}</b>
+              <a href={talk.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{talk.event}</a>
+              <em>{talk.organizer}</em>
+            </span>
+          </div>
         {/each}
-      </ul>
-    </div>
+      </div>
+    </details>
+
+    <!-- Conferences & Seminars: grouped by year, one line per event, role shown by icon -->
+    <details class="acc">
+      <summary>
+        <span class="box" aria-hidden="true"></span>
+        <Icon name="presentation" size={16} />
+        <span>Conferences &amp; Seminars</span>
+        <span class="count">{awards.conferencesSeminars.length}</span>
+      </summary>
+      <div class="rows">
+        {#each confByYear as group (group.year)}
+          <div class="year">
+            <span class="when yr">{group.year}</span>
+            <ul>
+              {#each group.items as item (item.event)}
+                <li class="ev" class:active={item.role !== "Attendee"}>
+                  <span class="ico" title={item.role}><Icon name={roleIcon[item.role]} size={14} /></span>
+                  <span class="sr-only">{item.role}: </span>
+                  <span>{item.event}</span>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
+        <p class="legend">
+          <span><Icon name="presentation" size={12} /> Presenter</span>
+          <span><Icon name="microphone" size={12} /> Speaker</span>
+          <span><Icon name="ticket" size={12} /> Attendee</span>
+        </p>
+      </div>
+    </details>
   </div>
 </section>
+
+<style>
+  /* ── Half-circle geometry strip ───────────────────────── */
+  .pat {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .pat i {
+    display: block;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .pat i::before {
+    content: "";
+    position: absolute;
+    background: #fff;
+  }
+  .pat .a::before { width: 200%; height: 200%; border-radius: 50%; left: -100%; top: -100%; }
+  .pat .b::before { width: 200%; height: 200%; border-radius: 50%; right: -100%; top: -100%; }
+  .pat .c::before { width: 200%; height: 200%; border-radius: 50%; left: -100%; bottom: -100%; }
+  .pat .d::before { width: 200%; height: 200%; border-radius: 50%; right: -100%; bottom: -100%; }
+  .pat .h::before { width: 100%; height: 50%; border-radius: 999px 999px 0 0; left: 0; top: 0; }
+  .pat .s::before { inset: 0; }
+  .pat .m::before { background: #9a9790; }
+  .pat .r::before { background: #2c2c2a; }
+
+  /* ── Accordion ────────────────────────────────────────── */
+  .acc {
+    border-top: 2px solid #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    font-size: var(--text-sm);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 0;
+    cursor: pointer;
+    user-select: none;
+    font-size: var(--text-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .count { margin-left: auto; color: #9ca3af; }
+
+  /* Plus / minus box */
+  .box {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border: 1.5px solid #fff;
+    transition: background 0.15s;
+  }
+  .box::before,
+  .box::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: #fff;
+    transition: transform 0.2s, background 0.15s;
+  }
+  .box::before { width: 10px; height: 1.5px; margin: -0.75px 0 0 -5px; }
+  .box::after { width: 1.5px; height: 10px; margin: -5px 0 0 -0.75px; }
+  details[open] .box::after { transform: scaleY(0); }
+  summary:hover .box { background: #fff; }
+  summary:hover .box::before,
+  summary:hover .box::after { background: #000; }
+  @media (prefers-reduced-motion: reduce) {
+    .box, .box::before, .box::after { transition: none; }
+  }
+
+  .rows { padding-bottom: 0.75rem; }
+
+  /* ── Rows: date column + role / event ─────────────────── */
+  .row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  .when {
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    color: #fff;
+    padding-top: 2px;
+    line-height: 1.35;
+  }
+  .role { display: block; font-weight: 700; font-size: var(--text-base); }
+  em { display: block; font-style: normal; color: #9ca3af; font-size: var(--text-xs); }
+  .ongoing {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+    background: #fff;
+    color: #000;
+    padding: 1px 5px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── Conferences & Seminars: year groups ──────────────── */
+  .year {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .yr { padding-top: 4px; }
+  .ev {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 3px 0;
+    line-height: 1.3;
+    color: #9ca3af;
+  }
+  .ev.active { color: #fff; font-weight: 700; }
+  .ev .ico { margin-top: 2px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    font-size: var(--text-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    line-height: 1.4;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+</style>
