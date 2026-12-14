@@ -142,13 +142,13 @@
     {"z": 116, "symbol": "Sup", "name": "Supabase", "col": 16, "row": 8, "icon": "https://cdn.simpleicons.org/supabase/fff", "lit": true},
     {"z": 117, "symbol": "Kt", "name": "Kotlin", "col": 17, "row": 8, "icon": "https://cdn.simpleicons.org/kotlin/fff", "lit": true},
     {"z": 118, "symbol": "Ar", "name": "Arduino", "col": 18, "row": 8, "icon": "https://cdn.simpleicons.org/arduino/fff", "lit": true},
-    {"z": 119, "symbol": "Mb", "name": "Mapbox", "col": 13, "row": 2, "icon": "https://cdn.simpleicons.org/mapbox/fff", "lit": true},
-    {"z": 120, "symbol": "SK", "name": "SvelteKit", "col": 2, "row": 2, "icon": "https://cdn.simpleicons.org/svelte/fff", "lit": true},
-    {"z": 121, "symbol": "Tan", "name": "TanStack", "col": 5, "row": 4, "icon": "https://cdn.simpleicons.org/tanstack/fff", "lit": true},
-    {"z": 122, "symbol": "Adr", "name": "Android", "col": 6, "row": 4, "icon": "https://cdn.simpleicons.org/android/fff", "lit": true},
-    {"z": 123, "symbol": "Pyt", "name": "pytest", "col": 10, "row": 4, "icon": "https://cdn.simpleicons.org/pytest/fff", "lit": true},
-    {"z": 124, "symbol": "ASP", "name": "ASP.NET Core", "col": 15, "row": 2, "icon": "https://cdn.simpleicons.org/dotnet/fff", "lit": true},
-    {"z": 125, "symbol": "DRF", "name": "Django REST Framework", "col": 15, "row": 12, "icon": "https://cdn.simpleicons.org/django/fff", "lit": true},
-    {"z": 126, "symbol": "OA", "name": "OpenAPI", "col": 13, "row": 12, "icon": "https://cdn.simpleicons.org/openapiinitiative/fff", "lit": true}
+    {"z": 119, "symbol": "Mb", "name": "Mapbox", "col": 13, "row": 12, "icon": "https://cdn.simpleicons.org/mapbox/fff", "lit": true},
+    {"z": 120, "symbol": "SK", "name": "SvelteKit", "col": 2, "row": 12, "icon": "https://cdn.simpleicons.org/svelte/fff", "lit": true},
+    {"z": 121, "symbol": "Tan", "name": "TanStack", "col": 5, "row": 12, "icon": "https://cdn.simpleicons.org/tanstack/fff", "lit": true},
+    {"z": 122, "symbol": "Adr", "name": "Android", "col": 6, "row": 12, "icon": "https://cdn.simpleicons.org/android/fff", "lit": true},
+    {"z": 123, "symbol": "Pyt", "name": "pytest", "col": 10, "row": 12, "icon": "https://cdn.simpleicons.org/pytest/fff", "lit": true},
+    {"z": 124, "symbol": "ASP", "name": "ASP.NET Core", "col": 15, "row": 12, "icon": "https://cdn.simpleicons.org/dotnet/fff", "lit": true},
+    {"z": 125, "symbol": "DRF", "name": "Django REST Framework", "col": 15, "row": 13, "icon": "https://cdn.simpleicons.org/django/fff", "lit": true},
+    {"z": 126, "symbol": "OA", "name": "OpenAPI", "col": 13, "row": 13, "icon": "https://cdn.simpleicons.org/openapiinitiative/fff", "lit": true}
   ]
 }
