@@ -13,9 +13,9 @@
   let dialog;
 
   const detail = $derived(element ? allDetails[element.name] : undefined);
-  const family = $derived(element ? table.families.find((f) => f.col === element.col) : undefined);
+  const family = $derived(element ? table.families.find((f) => f.col === (element.family ?? element.col)) : undefined);
   const siblings = $derived(
-    element ? table.elements.filter((e) => e.col === element.col && e.lit).sort((a, b) => a.z - b.z) : []
+    element ? table.elements.filter((e) => (e.family ?? e.col) === (element.family ?? element.col) && e.lit).sort((a, b) => a.z - b.z) : []
   );
 
   // Keep the dialog's open state in sync with `element`.
