@@ -2,7 +2,7 @@
   /**
    * One cell of the periodic table of tools.
    * - lit:  shipped with it (solid border, hover inverts)
-   * - next: on the list to learn next (dashed, full strength, shown on mobile, not clickable)
+   * - next: on the list to learn next (dashed, full strength, shown on mobile, opens details)
    * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
    */
   let { element, compact = false, current = false, onselect = undefined } = $props();
@@ -10,7 +10,7 @@
   const lit = $derived(Boolean(element.lit));
   const next = $derived(!lit && Boolean(element.next));
   // Shipped cells become buttons when someone is listening for a selection.
-  const interactive = $derived(lit && !current && typeof onselect === "function");
+  const interactive = $derived((lit || next) && !current && typeof onselect === "function");
 </script>
 
 {#snippet face()}
@@ -35,7 +35,7 @@
 
 <li
   class="cell"
-  class:lit
+  class:lit={lit || next}
   class:next
   class:dim={!lit && !next}
   class:compact
@@ -153,7 +153,7 @@
     filter: var(--logo-mono-filter-hover);
   }
 
-  /* Up next: a dashed ink border at full strength, with a star. Not a link, no hover invert. */
+  /* Up next: a dashed ink border at full strength, with a star. Hover inverts like a shipped cell. */
   .cell.next {
     border-style: dashed;
   }
