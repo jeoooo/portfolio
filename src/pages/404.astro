@@ -1,6 +1,8 @@
 ---
 import Head from "../components/astro-components/Head.astro";
-const image_404: string = "https://i.imgur.com/ElIMvxm.png";
+// GitHub Pages serves this under /portfolio, so root-relative paths must carry the base.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const image_404: string = `${base}/404_logo.png`;
 ---
 
 <html lang="en">
@@ -13,12 +15,12 @@ const image_404: string = "https://i.imgur.com/ElIMvxm.png";
       <div class="error-grid">
         <div class="error-rule"></div>
         <p class="error-label ibm-plex-mono-regular">ERROR / 404</p>
-        <img src={image_404} alt="404" class="error-image" />
+        <img src={image_404} alt="404 Not Found" width="1920" height="1080" class="error-image" />
         <p class="error-headline syne-600">Page not found.</p>
         <p class="error-body ibm-plex-sans-light">
           The page you requested does not exist or has been moved.
         </p>
-        <a href="/" class="error-link ibm-plex-sans-medium">
+        <a href={`${base}/`} class="error-link ibm-plex-sans-medium">
           &larr; Back to homepage
         </a>
       </div>

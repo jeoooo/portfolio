@@ -2,6 +2,7 @@
 // ── Navbar toggle visibility flags ───────────────────────
 // Set to false to hide a toggle from both desktop and mobile menu.
 // SHOW_FLASHLIGHT also controls the "F" keyboard shortcut (off = F does nothing).
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const SHOW_FLASHLIGHT = false;
 const SHOW_WIN_XP = false;
 const SHOW_WIN_7 = false;
@@ -331,7 +332,7 @@ const SHOW_RESET_BUTTON = false;
     >
       <!-- Brand -->
       <a
-        href="/portfolio"
+        href={base || "/"}
         class="font-syne text-xl font-bold text-white hover:text-gray-300 transition-colors"
       >
         jeoooo
@@ -340,7 +341,7 @@ const SHOW_RESET_BUTTON = false;
       <!-- Desktop nav + toggles -->
       <div class="hidden sm:flex items-center">
         <a
-          href="/portfolio/blog"
+          href={`${base}/blog`}
           class="font-syne text-base font-medium text-white px-4 h-12 flex items-center hover:bg-white hover:text-black transition-colors duration-150"
         >
           Blog
@@ -511,7 +512,7 @@ const SHOW_RESET_BUTTON = false;
       class="hidden sm:hidden bg-black border-t border-white/10"
     >
       <a
-        href="/portfolio/blog"
+        href={`${base}/blog`}
         class="block px-6 py-4 font-syne font-medium text-white hover:bg-white hover:text-black transition-colors"
       >
         Blog

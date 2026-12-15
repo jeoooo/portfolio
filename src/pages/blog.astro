@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 import Footer from "../components/astro-components/Footer.astro";
 import Head from "../components/astro-components/Head.astro";
 import Navbar from "../components/astro-components/Navbar.astro";
@@ -23,7 +24,7 @@ function slugFromFile(file: string): string {
 
         <div class="divide-y divide-white">
           {allPosts.map((post) =>
-            <a href={`/portfolio/blog/${slugFromFile(post.file)}`} class="group block py-10 hover:pl-4 transition-all duration-150">
+            <a href={`${base}/blog/${slugFromFile(post.file)}`} class="group block py-10 hover:pl-4 transition-all duration-150">
               <p class="text-xs ibm-plex-mono-regular text-gray-400 mb-2">{post.frontmatter.date}</p>
               <h2 class="text-2xl sm:text-3xl font-extrabold font-syne text-white group-hover:underline mb-3 leading-tight">
                 {post.frontmatter.title}
