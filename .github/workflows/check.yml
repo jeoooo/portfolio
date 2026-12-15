@@ -1,0 +1,38 @@
+name: Check build
+
+# Builds the site the same way the deploy does and checks the output for GitHub Pages
+# (everything under the /portfolio base path). It never deploys; deploy.yml does that on main.
+on:
+  pull_request:
+    branches: [main, integration/redesign-2027]
+  push:
+    branches: [integration/redesign-2027]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # astro check + astro build, exactly what the deploy runs
+      - run: npm run build
+      - name: Check built output for Pages
+        run: node scripts/check-dist.mjs dist
+      - name: Upload the built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 7
