@@ -1,6 +1,7 @@
 ---
 // ── Navbar toggle visibility flags ───────────────────────
 // Set to false to hide a toggle from both desktop and mobile menu.
+// SHOW_FLASHLIGHT also controls the "F" keyboard shortcut (off = F does nothing).
 const SHOW_FLASHLIGHT = false;
 const SHOW_WIN_XP = false;
 const SHOW_WIN_7 = false;
@@ -597,7 +598,13 @@ const SHOW_RESET_BUTTON = false;
 </header>
 
 <!-- Flashlight overlay -->
-<div id="flashlight-overlay" aria-hidden="true" role="presentation"></div>
+<div
+  id="flashlight-overlay"
+  aria-hidden="true"
+  role="presentation"
+  data-enabled={SHOW_FLASHLIGHT ? "true" : "false"}
+>
+</div>
 
 <!-- Flashlight controls HUD -->
 <div id="fl-hud" role="dialog" aria-label="Flashlight controls">
@@ -1082,7 +1089,10 @@ const SHOW_RESET_BUTTON = false;
         (e.target && e.target.isContentEditable)
       )
         return;
+      // The F shortcut only exists while the flashlight feature flag (SHOW_FLASHLIGHT) is on.
       if (
+        overlay &&
+        overlay.dataset.enabled === "true" &&
         (e.key === "f" || e.key === "F") &&
         !e.ctrlKey &&
         !e.metaKey &&
@@ -1122,6 +1132,8 @@ const SHOW_RESET_BUTTON = false;
     }
 
     // ── Apply persisted state on load ────────────────────────
+    // Flag off: ignore a flashlight left on in an earlier visit, so nobody is stuck with it.
+    if (overlay && overlay.dataset.enabled !== "true") state.fl = false;
     // Set button visual states first (no side effects)
     setPressed(btnFL, state.fl);
     setPressed(mBtnFL, state.fl);
