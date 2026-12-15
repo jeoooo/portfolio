@@ -3,17 +3,55 @@
 
 /* ============================================================
    Swiss Design System — Global Tokens & Base Styles
-   --color-main:      #000000 (foreground, text, borders)
-   --color-secondary: #FFFFFF (background, negative space)
+   Two modes, one set of tokens. Dark (default) is white ink on black ground;
+   html[data-mode="light"] swaps them. Components read var(--ink) / var(--ground)
+   / var(--muted) and never hard-code #fff or #000.
    ============================================================ */
 
 /* Helvetica Neue @font-face rules live in Head.astro: they need the site base path,
    which a plain url() in this file does not get in dev. */
 
 :root {
-  /* Color tokens */
-  --color-main: #FFFFFF;
-  --color-secondary: #000000;
+  /* Colour tokens (dark mode, the default) */
+  --ink: #ffffff;          /* text, borders, filled blocks */
+  --ground: #000000;       /* page background, text on filled blocks */
+  --muted: #9ca3af;        /* secondary text (Tailwind gray-400 in dark) */
+  --muted-soft: #d1d5db;   /* tertiary / long-form secondary text (gray-300) */
+  --muted-warm: #9a9790;   /* element-cell and hero captions */
+  --rule: #2a2a28;         /* quiet dividers inside the periodic table / modal */
+  --line: color-mix(in srgb, var(--ink) 20%, transparent); /* hairline borders */
+  --line-faint: color-mix(in srgb, var(--ink) 10%, transparent);
+  --scrim: rgb(0 0 0 / 0.8);
+  --surface: #111111;      /* code blocks, raised panels */
+  /* Icons are authored white; this flips them to ink on the current ground. */
+  --icon-filter: none;
+  --icon-filter-hover: invert(1);
+  /* Every periodic-table logo is flattened to one silhouette in the ink colour (and the
+     ground colour on a hovered cell), so mixed-colour source icons all read the same. */
+  --logo-filter: brightness(0) invert(1);
+  --logo-filter-hover: brightness(0);
+  --logo-mono-filter: brightness(0) invert(1);
+  --logo-mono-filter-hover: brightness(0);
+  /* Logos on the filled tile in the element modal. */
+  --tile-logo-filter: brightness(0);
+  --tile-logo-mono-filter: brightness(0);
+  color-scheme: dark;
+
+  /* Legacy aliases */
+  --color-main: var(--ink);
+  --color-secondary: var(--ground);
+
+  /* Font-weight scale: Helvetica Neue Light to Heavy, nothing outside it.
+     300 Light   large, quiet reading text (lead paragraphs, durations)
+     400 Roman   body copy and small captions
+     500 Medium  UI: nav, buttons, company names, small labels
+     700 Bold    emphasis, badges, card and sub-section titles
+     800 Heavy   display: section titles, project and role titles */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-heavy: 800;
 
   /* Brand font: Helvetica Neue is the only typeface the site uses.
      Fallbacks are Helvetica / Arial / the system sans, never a different design. */
@@ -66,6 +104,42 @@
   --nav-height:       3rem;
 }
 
+/* ── Light mode ─────────────────────────────────────────── */
+html[data-mode="light"] {
+  --ink: #1b1a17;            /* warm near-black, not pure #000 */
+  --ground: #fdf6e3;         /* Solarized base3: a warm paper white that is easier on the eyes */
+  --muted: #5b5a52;        /* 6.4:1 on the paper ground */
+  --muted-soft: #45443d;
+  --muted-warm: #625f55;
+  --rule: #ddd6c1;
+  --scrim: rgb(253 246 227 / 0.88);
+  --surface: #eee8d5;      /* Solarized base2 */
+  --icon-filter: invert(1);
+  --icon-filter-hover: none;
+  --logo-filter: brightness(0);
+  --logo-filter-hover: brightness(0) invert(1);
+  --logo-mono-filter: brightness(0);
+  --logo-mono-filter-hover: brightness(0) invert(1);
+  --tile-logo-filter: brightness(0) invert(1);
+  --tile-logo-mono-filter: brightness(0) invert(1);
+  color-scheme: light;
+
+  /* The markup uses Tailwind's text-white / bg-black / border-white / text-gray-*.
+     Re-pointing the palette variables flips all of them, opacity variants included. */
+  --color-white: #1b1a17;
+  --color-black: #fdf6e3;
+  --color-gray-300: #45443d;
+  --color-gray-400: #5b5a52;
+}
+
+/* Tailwind's weight names outside Light-to-Heavy resolve to the nearest weight inside it. */
+@theme {
+  --font-weight-thin: 300;
+  --font-weight-extralight: 300;
+  --font-weight-semibold: 700;
+  --font-weight-black: 800;
+}
+
 /* ── Base Reset ─────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -81,18 +155,43 @@ body {
   font-family: var(--brand-font);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
-  color: #FFFFFF;
-  background-color: #000000;
+  font-weight: var(--weight-regular);
+  color: var(--ink);
+  background-color: var(--ground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* ── Text selection ─────────────────────────────────────── */
+/* A mid grey from the palette with ground-coloured text: readable in both modes, and it
+   still shows up inside the filled ink blocks (badges, hovered cells) where an ink
+   highlight would vanish. */
+::selection {
+  background: var(--muted-warm);
+  color: var(--ground);
+}
+::-moz-selection {
+  background: var(--muted-warm);
+  color: var(--ground);
+}
+/* Native controls (checkboxes, range sliders) and the text caret follow the theme too. */
+html {
+  accent-color: var(--ink);
+  caret-color: var(--ink);
 }
 
 /* ── Typographic Hierarchy ──────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--brand-font-display);
   line-height: var(--leading-tight);
-  color: var(--color-main);
+  color: var(--ink);
+}
+
+/* Default heading weights; any font-* utility or component rule still wins (layered). */
+@layer base {
+  h1, h2 { font-weight: var(--weight-heavy); }
+  h3, h4, h5, h6 { font-weight: var(--weight-bold); }
 }
 
 p {
@@ -100,11 +199,9 @@ p {
 }
 
 /* ── Global Font Utility Classes ────────────────────────── */
-/* Helvetica Neue weights: 100 UltraLight, 200 Thin, 300 Light, 400 Regular,
-   500 Medium, 700 Bold, 800 Heavy. Heavy is the heaviest weight in use; the Black
-   face is not loaded, so a 900 request falls back to Heavy. */
-.helvetica-neue-ultralight { font-family: var(--font-helvetica-neue); font-weight: 100; font-style: normal; }
-.helvetica-neue-thin       { font-family: var(--font-helvetica-neue); font-weight: 200; font-style: normal; }
+/* Helvetica Neue weights in use: 300 Light, 400 Regular, 500 Medium, 700 Bold, 800 Heavy.
+   UltraLight, Thin and Black are not loaded; the legacy class names below that asked for
+   them resolve to the nearest weight inside this range. */
 .helvetica-neue-light      { font-family: var(--font-helvetica-neue); font-weight: 300; font-style: normal; }
 .helvetica-neue-regular    { font-family: var(--font-helvetica-neue); font-weight: 400; font-style: normal; }
 .helvetica-neue-medium     { font-family: var(--font-helvetica-neue); font-weight: 500; font-style: normal; }
@@ -115,40 +212,40 @@ p {
    keeps working, and now resolve to Helvetica Neue at the same weights, because
    they read --brand-font / --brand-font-mono / --brand-font-display. */
 /* former IBM Plex Sans classes */
-.ibm-plex-sans-thin            { font-family: var(--brand-font); font-weight: 100; font-style: normal; }
-.ibm-plex-sans-extralight      { font-family: var(--brand-font); font-weight: 200; font-style: normal; }
+.ibm-plex-sans-thin            { font-family: var(--brand-font); font-weight: 300; font-style: normal; }
+.ibm-plex-sans-extralight      { font-family: var(--brand-font); font-weight: 300; font-style: normal; }
 .ibm-plex-sans-light           { font-family: var(--brand-font); font-weight: 300; font-style: normal; }
 .ibm-plex-sans-regular         { font-family: var(--brand-font); font-weight: 400; font-style: normal; }
 .ibm-plex-sans-medium          { font-family: var(--brand-font); font-weight: 500; font-style: normal; }
-.ibm-plex-sans-semibold        { font-family: var(--brand-font); font-weight: 600; font-style: normal; }
+.ibm-plex-sans-semibold        { font-family: var(--brand-font); font-weight: 700; font-style: normal; }
 .ibm-plex-sans-bold            { font-family: var(--brand-font); font-weight: 700; font-style: normal; }
-.ibm-plex-sans-thin-italic     { font-family: var(--brand-font); font-weight: 100; font-style: italic; }
-.ibm-plex-sans-extralight-italic { font-family: var(--brand-font); font-weight: 200; font-style: italic; }
+.ibm-plex-sans-thin-italic     { font-family: var(--brand-font); font-weight: 300; font-style: italic; }
+.ibm-plex-sans-extralight-italic { font-family: var(--brand-font); font-weight: 300; font-style: italic; }
 .ibm-plex-sans-light-italic    { font-family: var(--brand-font); font-weight: 300; font-style: italic; }
 .ibm-plex-sans-regular-italic  { font-family: var(--brand-font); font-weight: 400; font-style: italic; }
 .ibm-plex-sans-medium-italic   { font-family: var(--brand-font); font-weight: 500; font-style: italic; }
-.ibm-plex-sans-semibold-italic { font-family: var(--brand-font); font-weight: 600; font-style: italic; }
+.ibm-plex-sans-semibold-italic { font-family: var(--brand-font); font-weight: 700; font-style: italic; }
 .ibm-plex-sans-bold-italic     { font-family: var(--brand-font); font-weight: 700; font-style: italic; }
 
 /* former IBM Plex Mono classes */
-.ibm-plex-mono-thin            { font-family: var(--brand-font-mono); font-weight: 100; font-style: normal; }
-.ibm-plex-mono-extralight      { font-family: var(--brand-font-mono); font-weight: 200; font-style: normal; }
+.ibm-plex-mono-thin            { font-family: var(--brand-font-mono); font-weight: 300; font-style: normal; }
+.ibm-plex-mono-extralight      { font-family: var(--brand-font-mono); font-weight: 300; font-style: normal; }
 .ibm-plex-mono-light           { font-family: var(--brand-font-mono); font-weight: 300; font-style: normal; }
 .ibm-plex-mono-regular         { font-family: var(--brand-font-mono); font-weight: 400; font-style: normal; }
 .ibm-plex-mono-medium          { font-family: var(--brand-font-mono); font-weight: 500; font-style: normal; }
-.ibm-plex-mono-semibold        { font-family: var(--brand-font-mono); font-weight: 600; font-style: normal; }
+.ibm-plex-mono-semibold        { font-family: var(--brand-font-mono); font-weight: 700; font-style: normal; }
 .ibm-plex-mono-bold            { font-family: var(--brand-font-mono); font-weight: 700; font-style: normal; }
-.ibm-plex-mono-thin-italic     { font-family: var(--brand-font-mono); font-weight: 100; font-style: italic; }
-.ibm-plex-mono-extralight-italic { font-family: var(--brand-font-mono); font-weight: 200; font-style: italic; }
+.ibm-plex-mono-thin-italic     { font-family: var(--brand-font-mono); font-weight: 300; font-style: italic; }
+.ibm-plex-mono-extralight-italic { font-family: var(--brand-font-mono); font-weight: 300; font-style: italic; }
 .ibm-plex-mono-light-italic    { font-family: var(--brand-font-mono); font-weight: 300; font-style: italic; }
 .ibm-plex-mono-regular-italic  { font-family: var(--brand-font-mono); font-weight: 400; font-style: italic; }
 .ibm-plex-mono-medium-italic   { font-family: var(--brand-font-mono); font-weight: 500; font-style: italic; }
-.ibm-plex-mono-semibold-italic { font-family: var(--brand-font-mono); font-weight: 600; font-style: italic; }
+.ibm-plex-mono-semibold-italic { font-family: var(--brand-font-mono); font-weight: 700; font-style: italic; }
 .ibm-plex-mono-bold-italic     { font-family: var(--brand-font-mono); font-weight: 700; font-style: italic; }
 
 /* former Syne display classes */
 .syne-400 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 400; font-style: normal; }
-.syne-600 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 600; font-style: normal; }
+.syne-600 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 700; font-style: normal; }
 .syne-800 { font-family: var(--brand-font-display); font-optical-sizing: auto; font-weight: 800; font-style: normal; }
 
 /* ── Legacy fonts (opt-in, currently unused) ────────────── */

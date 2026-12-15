@@ -12,7 +12,7 @@
         <div class="absolute -left-[29px] sm:-left-[41px] top-2 w-3 h-3 bg-white"></div>
         <h3 class="text-2xl sm:text-3xl font-extrabold font-syne leading-tight">{exp.title}</h3>
         {#if exp.company}
-          <p class="text-base ibm-plex-sans-semibold mt-1">{exp.company}</p>
+          <p class="text-base ibm-plex-sans-medium mt-1">{exp.company}</p>
         {/if}
         <p class="text-sm ibm-plex-mono-regular text-gray-400 mt-2 mb-4">{exp.duration}</p>
         {#if exp.responsibilities}

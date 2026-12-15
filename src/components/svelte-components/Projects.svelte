@@ -81,7 +81,7 @@
 <style>
   .list { display: grid; gap: 0.625rem; }
 
-  .acc { border: 1px solid #fff; }
+  .acc { border: 1px solid var(--ink); }
   summary {
     list-style: none;
     display: grid;
@@ -93,12 +93,12 @@
     user-select: none;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-  .no { color: #9ca3af; font-size: var(--text-xs); padding-top: 0.5rem; }
+  .no { color: var(--muted); font-size: var(--text-xs); padding-top: 0.5rem; }
   .head { display: block; min-width: 0; }
   .title { display: block; font-size: var(--text-2xl); font-weight: 800; line-height: 1.1; }
-  .pitch { display: block; margin-top: 2px; color: #9ca3af; font-size: var(--text-sm); }
+  .pitch { display: block; margin-top: 2px; color: var(--muted); font-size: var(--text-sm); }
 
   /* Plus / minus box, same as the Awards accordions */
   .box {
@@ -106,7 +106,7 @@
     width: 20px;
     height: 20px;
     margin-top: 0.25rem;
-    border: 1.5px solid #fff;
+    border: 1.5px solid var(--ink);
     transition: background 0.15s;
   }
   .box::before,
@@ -115,15 +115,15 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    background: #fff;
+    background: var(--ink);
     transition: transform 0.2s, background 0.15s;
   }
   .box::before { width: 10px; height: 1.5px; margin: -0.75px 0 0 -5px; }
   .box::after { width: 1.5px; height: 10px; margin: -5px 0 0 -0.75px; }
   details[open] .box::after { transform: scaleY(0); }
-  summary:hover .box { background: #fff; }
+  summary:hover .box { background: var(--ink); }
   summary:hover .box::before,
-  summary:hover .box::after { background: #000; }
+  summary:hover .box::after { background: var(--ground); }
   @media (prefers-reduced-motion: reduce) {
     .box, .box::before, .box::after { transition: none; }
   }
@@ -136,17 +136,17 @@
     gap: 0.3125rem;
     height: 22px;
     padding: 0 0.5625rem;
-    border: 1px solid #fff;
+    border: 1px solid var(--ink);
     border-radius: 999px;
     font-size: 10px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .badge.solid { background: #fff; color: #000; font-weight: 700; }
-  .badge.solid:not(.plain)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #000; }
+  .badge.solid { background: var(--ink); color: var(--ground); font-weight: 700; }
+  .badge.solid:not(.plain)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ground); }
   .badge.dashed { border-style: dashed; }
-  .badge.dashed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #fff; }
+  .badge.dashed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
 
   /* Symbol chips in the closed header */
   .syms { display: none; gap: 4px; }
@@ -158,7 +158,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid #fff;
+    border: 1.5px solid var(--ink);
     font-size: 12px;
     font-weight: 800;
   }
@@ -170,7 +170,7 @@
     display: grid;
     gap: 1.5rem;
     padding: 1.125rem 1.25rem 1.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.2);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
   }
   @media (min-width: 900px) {
     .body { grid-template-columns: 1fr minmax(0, 24rem); gap: 2.25rem; padding-left: 4.25rem; }
@@ -185,9 +185,9 @@
   h4.mt { margin-top: 1rem; }
   .desc { font-size: var(--text-base); line-height: 1.5; max-width: 40rem; }
   ul { list-style: none; padding: 0; margin: 0; max-width: 40rem; }
-  li { position: relative; padding: 3px 0 3px 1.125rem; color: #9ca3af; font-size: var(--text-sm); }
-  li::before { content: ""; position: absolute; left: 0; top: 0.6rem; width: 7px; height: 7px; background: #fff; }
-  li b { color: #fff; font-weight: 700; }
+  li { position: relative; padding: 3px 0 3px 1.125rem; color: var(--muted); font-size: var(--text-sm); }
+  li::before { content: ""; position: absolute; left: 0; top: 0.6rem; width: 7px; height: 7px; background: var(--ink); }
+  li b { color: var(--ink); font-weight: 700; }
 
   /* Source link */
   .src {
@@ -196,10 +196,10 @@
     gap: 0.75rem;
     margin-top: 0.875rem;
     padding: 0.5625rem 0.75rem;
-    border: 1px solid #fff;
+    border: 1px solid var(--ink);
     font-size: var(--text-xs);
     overflow-wrap: anywhere;
   }
-  a.src:hover { background: #fff; color: #000; }
-  .src.off { border-color: rgb(255 255 255 / 0.2); color: #9ca3af; }
+  a.src:hover { background: var(--ink); color: var(--ground); }
+  .src.off { border-color: color-mix(in srgb, var(--ink) 20%, transparent); color: var(--muted); }
 </style>

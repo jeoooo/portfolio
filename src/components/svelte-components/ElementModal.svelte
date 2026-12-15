@@ -3,6 +3,7 @@
   import ElementCell from "./ElementCell.svelte";
   import table from "../../data/periodicTable.json";
   import allDetails from "../../data/elementDetails.json";
+  import { reveal, visitSeed } from "./reveal.svelte.js";
 
   /**
    * Details for one element of the tools table, in a native <dialog>.
@@ -15,7 +16,7 @@
   const detail = $derived(element ? allDetails[element.name] : undefined);
   const family = $derived(element ? table.families.find((f) => f.col === (element.family ?? element.col)) : undefined);
   const siblings = $derived(
-    element ? table.elements.filter((e) => (e.family ?? e.col) === (element.family ?? element.col) && e.lit).sort((a, b) => a.z - b.z) : []
+    element ? table.elements.filter((e) => (e.family ?? e.col) === (element.family ?? element.col)).sort((a, b) => a.z - b.z) : []
   );
 
   // Keep the dialog's open state in sync with `element`.
@@ -25,9 +26,36 @@
     else if (!element && dialog.open) dialog.close();
   });
 
-  const facts = $derived(
+  // What the visitor sees: used tools in full; up-next tools in part (I am still exploring
+  // them); not-yet tools locked. "Reveal all details" lifts the limits.
+  const level = $derived(!element ? "full" : element.lit || reveal.all ? "full" : element.next ? "partial" : "locked");
+
+  // For an up-next tool, which fields are readable is random per page load: seeded by the tool's
+  // name plus a seed drawn once per visit, so it holds steady while browsing and reshuffles on reload.
+  function seeded(name) {
+    let h = 2166136261;
+    for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return () => {
+      h = Math.imul(h ^ (h >>> 15), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+  }
+  function pickKnown(name, fields) {
+    const rand = seeded(name);
+    const order = [...fields];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    // Two or three fields are readable; at least one stays hidden.
+    const count = Math.min(order.length - 1, 2 + Math.floor(rand() * 2));
+    return new Set(order.slice(0, Math.max(1, count)));
+  }
+  const fields = $derived(
     detail
       ? [
+          ["Definition", detail.summary],
           ["Category", detail.category],
           ["Created by", detail.creator],
           ["First release", detail.firstReleased],
@@ -36,6 +64,10 @@
         ].filter(([, v]) => v && v !== "n/a")
       : []
   );
+  const known = $derived(level === "partial" && element ? pickKnown(`${element.name}:${visitSeed}`, fields.map(([t]) => t)) : null);
+  const hides = (term) => known !== null && !known.has(term);
+
+  const facts = $derived(fields.filter(([term]) => term !== "Definition"));
 </script>
 
 <!-- Clicking the backdrop (the dialog element itself) closes it; Esc is native. -->
@@ -64,6 +96,8 @@
       <div class="heading">
         <h2 id="element-modal-title" class="font-syne">{element.name}</h2>
         {#if family}<p class="family ibm-plex-mono-regular">Family {family.col} · {family.label}</p>{/if}
+        {#if !element.lit && !element.next}<p class="upnext notyet ibm-plex-mono-regular">Not yet · haven't used this one</p>{/if}
+        {#if element.next}<p class="upnext ibm-plex-mono-regular"><span aria-hidden="true">✦</span> Up next · on my list to learn, not used yet</p>{/if}
       </div>
     </div>
 
@@ -76,14 +110,34 @@
       </div>
 
       <div class="info">
-        {#if detail}
-          <p class="about">{detail.summary}</p>
+        {#if level === "locked"}
+          <div class="locked">
+            <svg class="lock" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <p class="about">Locked. I haven't learned {element.name} yet, so there's nothing honest to say about it.</p>
+            <p class="hint ibm-plex-mono-regular">Tick “Reveal all details” above the table to read the facts anyway.</p>
+          </div>
+        {:else if detail}
+          {#if hides("Definition")}
+            <p class="about pending"><span aria-hidden="true">▒▒▒▒▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒▒▒ ▒▒▒▒▒▒</span><span class="sr-only">Definition not explored yet</span></p>
+          {:else}
+            <p class="about">{detail.summary}</p>
+          {/if}
           <dl>
             {#each facts as [term, value] (term)}
               <dt class="ibm-plex-mono-regular">{term}</dt>
-              <dd>{value}</dd>
+              {#if hides(term)}
+                <dd class="pending"><span aria-hidden="true">▒▒▒▒▒▒</span><span class="sr-only">Not explored yet</span></dd>
+              {:else}
+                <dd>{value}</dd>
+              {/if}
             {/each}
           </dl>
+          {#if level === "partial"}
+            <p class="hint ibm-plex-mono-regular">Still exploring this one, so some of it is blank for now.</p>
+          {/if}
         {:else}
           <p class="about">No details written for this one yet.</p>
         {/if}
@@ -101,10 +155,10 @@
           </ul>
         </div>
       {/if}
-      {#if detail}
+      {#if detail && level !== "locked"}
         <div class="links ibm-plex-mono-regular">
           {#if detail.docs}<a href={detail.docs} target="_blank" rel="noopener noreferrer">Documentation ↗</a>{/if}
-          {#if detail.repo}<a href={detail.repo} target="_blank" rel="noopener noreferrer">Source ↗</a>{/if}
+          {#if detail.repo && level === "full"}<a href={detail.repo} target="_blank" rel="noopener noreferrer">Source ↗</a>{/if}
         </div>
       {/if}
     </div>
@@ -124,12 +178,12 @@
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     padding: 0;
-    border: 2px solid #fff;
-    background: #000;
-    color: #fff;
+    border: 2px solid var(--ink);
+    background: var(--ground);
+    color: var(--ink);
   }
   .element-modal::backdrop {
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--scrim);
   }
 
   .close {
@@ -141,9 +195,9 @@
     gap: 0.5rem;
     height: 2.5rem;
     padding: 0 0.75rem;
-    border: 1px solid #fff;
+    border: 1px solid var(--ink);
     background: transparent;
-    color: #fff;
+    color: var(--ink);
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -151,8 +205,8 @@
   }
   .close:hover,
   .close:focus-visible {
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
     outline: none;
   }
 
@@ -170,8 +224,8 @@
     width: 8.5rem;
     aspect-ratio: 1 / 1.3;
     padding: 8px 10px 10px;
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
   }
   .tile b {
     grid-area: 1 / 1;
@@ -185,11 +239,11 @@
     width: 1.25rem;
     height: 1.25rem;
     object-fit: contain;
-    filter: grayscale(1) invert(1);
+    filter: var(--tile-logo-filter);
   }
-  /* Icons that ship as dark single-colour SVGs are already dark on the white tile. */
+  /* Icons that ship as dark single-colour SVGs: forced to the colour that reads on the tile. */
   .tile img.dark {
-    filter: brightness(0);
+    filter: var(--tile-logo-mono-filter);
   }
   .tile i {
     grid-area: 2 / 1 / 3 / 3;
@@ -224,12 +278,53 @@
     font-weight: 800;
     line-height: 1;
   }
+  .upnext {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 3px 8px;
+    border: 1px dashed var(--ink);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .locked {
+    padding: 1.5rem 0;
+  }
+  .lock {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--muted-warm);
+  }
+  .hint {
+    margin-top: 1rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--muted-warm);
+  }
+  .about.pending,
+  dd.pending {
+    color: var(--muted-warm);
+    letter-spacing: 0.1em;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .upnext.notyet {
+    border-style: solid;
+    border-color: var(--rule);
+    color: var(--muted-warm);
+  }
   .family {
     margin-top: 0.75rem;
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
 
   .body {
@@ -237,7 +332,7 @@
     grid-template-columns: 300px 1fr;
     gap: 2.5rem;
     padding: 2rem;
-    border-bottom: 1px solid #2a2a28;
+    border-bottom: 1px solid var(--rule);
   }
   .caption {
     margin-top: 0.75rem;
@@ -245,7 +340,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   .about {
     max-width: 56ch;
@@ -255,21 +350,21 @@
   dl {
     display: grid;
     grid-template-columns: 8.5rem 1fr;
-    border-top: 1px solid #2a2a28;
+    border-top: 1px solid var(--rule);
     margin: 0;
   }
   dt,
   dd {
     margin: 0;
     padding: 0.625rem 0;
-    border-bottom: 1px solid #2a2a28;
+    border-bottom: 1px solid var(--rule);
   }
   dt {
     padding-top: 0.8rem;
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   dd {
     font-size: var(--text-sm);
@@ -288,7 +383,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   .chips {
     display: flex;
@@ -307,16 +402,16 @@
     align-items: center;
     height: 2.25rem;
     padding: 0 0.875rem;
-    border: 1px solid #fff;
-    color: #fff;
+    border: 1px solid var(--ink);
+    color: var(--ink);
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-decoration: none;
   }
   .links a:hover,
   .links a:focus-visible {
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
     outline: none;
   }
 
