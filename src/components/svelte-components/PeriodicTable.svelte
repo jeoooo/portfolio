@@ -15,7 +15,7 @@
 <div>
   <ul class="legend ibm-plex-mono-regular" aria-label="Legend">
     <li><i class="key used"></i>Used</li>
-    <li><i class="key next"><b aria-hidden="true">✦</b></i>Up next: Swift and SwiftUI for iOS, Tauri, Rust, Go, Spring Boot, Grafana</li>
+    <li><i class="key next"><b aria-hidden="true">✦</b></i>Up next</li>
     <li class="not-yet"><i class="key off"></i>Not yet</li>
   </ul>
 
