@@ -7,7 +7,7 @@
   const { families, gaps, elements } = table;
 
   /** Called with the element when a shipped cell is clicked. */
-  let { onselect = undefined } = $props();
+  let { onselect = undefined, matches = null } = $props();
 
   // Mobile: one heading per family that has at least one lit element.
   const litCols = new Set(elements.filter((e) => e.lit || e.next).map((e) => e.family ?? e.col));
@@ -37,7 +37,7 @@
     <span>Inert · stable for years →</span>
   </div>
 
-  <ul class="table" aria-label="Periodic table of tools I have used">
+  <ul class="table" class:searching={matches !== null} aria-label="Periodic table of tools I have used">
     <!-- Headings are first in the DOM so they sort ahead of their cells on mobile. -->
     {#each mobileHeadings as family (family.col)}
       <li class="family-heading font-syne" style="order:{family.col}">{family.label}</li>
@@ -56,7 +56,7 @@
     {/each}
 
     {#each elements as element (element.z)}
-      <ElementCell {element} {onselect} />
+      <ElementCell {element} {onselect} search={matches ? (matches.has(element.z) ? "match" : "dim") : undefined} />
     {/each}
   </ul>
 </div>
@@ -171,6 +171,17 @@
   }
   .family-heading:first-child {
     margin-top: 0;
+  }
+
+  .family-heading,
+  .family-head,
+  .gap {
+    transition: opacity 0.2s;
+  }
+  .table.searching .family-heading,
+  .table.searching .family-head,
+  .table.searching .gap {
+    opacity: 0.15;
   }
 
   .axis,

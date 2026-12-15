@@ -5,7 +5,7 @@
    * - next: on the list to learn next (dashed, full strength, shown on mobile, opens details)
    * - dim:  not used yet (faint, hidden on mobile; opens details when a handler is given)
    */
-  let { element, compact = false, current = false, onselect = undefined } = $props();
+  let { element, compact = false, current = false, onselect = undefined, search = undefined } = $props();
 
   const lit = $derived(Boolean(element.lit));
   const next = $derived(!lit && Boolean(element.next));
@@ -41,6 +41,8 @@
   class:compact
   class:interactive
   class:current
+  class:s-match={search === "match"}
+  class:s-dim={search === "dim"}
   aria-current={current ? "true" : undefined}
   style="--c:{element.col};--r:{element.row};--o:{element.family ?? element.col}"
   aria-hidden={lit || next || interactive ? undefined : "true"}
@@ -68,7 +70,7 @@
     background: var(--ground);
     color: var(--ink);
     order: var(--o); /* mobile: sit under the family heading (headings use inline order) */
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s, color 0.15s, opacity 0.2s;
   }
 
   /* The inner face holds the cell's grid; it is a <button> when the cell is clickable. */
@@ -150,6 +152,33 @@
   }
   .cell.lit:hover .logo.invert,
   .cell:has(.face:focus-visible) .logo.invert {
+    filter: var(--logo-mono-filter-hover);
+  }
+
+
+  /* Stack search: everything that does not match drops to 15%, matches invert like a hover.
+     Dimmed cells stay fully clickable. */
+  .cell.s-dim {
+    opacity: 0.15;
+  }
+  .cell.s-match,
+  .cell.dim.s-match {
+    background: var(--ink);
+    color: var(--ground);
+    border-color: var(--ink);
+    z-index: 1;
+  }
+  .cell.s-match .z,
+  .cell.s-match .sym,
+  .cell.s-match .name,
+  .cell.s-match .star {
+    color: var(--ground);
+  }
+  .cell.s-match .logo {
+    opacity: 1;
+    filter: var(--logo-filter-hover);
+  }
+  .cell.s-match .logo.invert {
     filter: var(--logo-mono-filter-hover);
   }
 
