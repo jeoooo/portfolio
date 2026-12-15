@@ -1,6 +1,7 @@
 <script>
   import socials from "../../data/socials.json";
   import BohrAtom from "./BohrAtom.svelte";
+  import Constellation from "./Constellation.svelte";
 
   // Self-hosted constellation art lives in /public; respect the site's base path.
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -21,7 +22,7 @@
     </div>
 
     <div class="shader" aria-hidden="true">
-      <img src={constellation} alt="" width="848" height="848" />
+      <Constellation src={constellation} />
     </div>
 
     <div class="cell-bottom">
@@ -113,22 +114,13 @@
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
   }
 
-  /* Social icons and the constellation art are authored white. */
+  /* Social icons are authored white. */
   .social-icon {
     filter: var(--icon-filter);
   }
   .group:hover .social-icon,
   .group:focus-visible .social-icon {
     filter: var(--icon-filter-hover);
-  }
-
-  .shader img {
-    filter: var(--icon-filter);
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
   }
 
   .cell-bottom {

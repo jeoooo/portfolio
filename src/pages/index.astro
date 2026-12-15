@@ -18,7 +18,7 @@ import Head from "../components/astro-components/Head.astro";
   <body class="bg-black">
     <Navbar />
     <main>
-      <Intro />
+      <Intro client:load />
       <About />
       <Stack client:visible />
       <Experience />
