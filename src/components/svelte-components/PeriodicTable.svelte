@@ -8,11 +8,17 @@
   let { onselect = undefined } = $props();
 
   // Mobile: one heading per family that has at least one lit element.
-  const litCols = new Set(elements.filter((e) => e.lit).map((e) => e.family ?? e.col));
+  const litCols = new Set(elements.filter((e) => e.lit || e.next).map((e) => e.family ?? e.col));
   const mobileHeadings = families.filter((f) => litCols.has(f.col));
 </script>
 
 <div>
+  <ul class="legend ibm-plex-mono-regular" aria-label="Legend">
+    <li><i class="key used"></i>Used</li>
+    <li><i class="key next"><b aria-hidden="true">✦</b></i>Up next: Swift and SwiftUI for iOS, Tauri, Rust, Go, Spring Boot, Grafana</li>
+    <li class="not-yet"><i class="key off"></i>Not yet</li>
+  </ul>
+
   <div class="axis ibm-plex-mono-regular" aria-hidden="true">
     <span>← Reactive · changes monthly</span>
     <hr />
@@ -51,6 +57,55 @@
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .key {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 18px;
+    border: 2px solid var(--ink);
+  }
+  .key.next {
+    border-style: dashed;
+  }
+  .key.next b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.5rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .key.off {
+    border: 1px solid var(--rule);
+  }
+  /* Mobile hides the undiscovered cells, so the key for them goes too. */
+  .not-yet {
+    display: none !important;
+  }
+  @media (min-width: 1100px) {
+    .not-yet {
+      display: inline-flex !important;
+    }
   }
 
   .family-heading {

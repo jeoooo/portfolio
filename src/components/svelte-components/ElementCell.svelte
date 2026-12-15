@@ -2,11 +2,13 @@
   /**
    * One cell of the periodic table of tools.
    * - lit:  shipped with it (solid border, hover inverts)
+   * - next: on the list to learn next (dashed, full strength, shown on mobile, not clickable)
    * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
    */
   let { element, compact = false, current = false, onselect = undefined } = $props();
 
   const lit = $derived(Boolean(element.lit));
+  const next = $derived(!lit && Boolean(element.next));
   // Shipped cells become buttons when someone is listening for a selection.
   const interactive = $derived(lit && !current && typeof onselect === "function");
 </script>
@@ -25,17 +27,23 @@
   />
   <span class="sym font-syne" data-len={Math.min(element.symbol.length, 4)}>{element.symbol}</span>
   <span class="name" class:long={element.name.length > 8}>{element.name}</span>
+  {#if next}
+    <span class="star" aria-hidden="true">✦</span>
+    <span class="sr-only">, up next</span>
+  {/if}
 {/snippet}
 
 <li
   class="cell"
-  class:dim={!lit}
+  class:lit
+  class:next
+  class:dim={!lit && !next}
   class:compact
   class:interactive
   class:current
   aria-current={current ? "true" : undefined}
   style="--c:{element.col};--r:{element.row};--o:{element.family ?? element.col}"
-  aria-hidden={lit ? undefined : "true"}
+  aria-hidden={lit || next ? undefined : "true"}
 >
   {#if interactive}
     <button
@@ -127,22 +135,43 @@
   }
 
   /* Hover/focus invert, same gesture as the hero's link tiles. */
-  .cell:not(.dim):hover,
+  .cell.lit:hover,
   .cell:has(.face:focus-visible) {
     background: var(--ink);
     color: var(--ground);
   }
-  .cell:not(.dim):hover .z,
+  .cell.lit:hover .z,
   .cell:has(.face:focus-visible) .z {
     color: var(--ground);
   }
-  .cell:not(.dim):hover .logo,
+  .cell.lit:hover .logo,
   .cell:has(.face:focus-visible) .logo {
     filter: var(--logo-filter-hover);
   }
-  .cell:not(.dim):hover .logo.invert,
+  .cell.lit:hover .logo.invert,
   .cell:has(.face:focus-visible) .logo.invert {
     filter: var(--logo-mono-filter-hover);
+  }
+
+  /* Up next: a dashed ink border at full strength, with a star. Not a link, no hover invert. */
+  .cell.next {
+    border-style: dashed;
+  }
+  .star {
+    position: absolute;
+    right: 5px;
+    bottom: 3px;
+    font-size: 0.6rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   /* Undiscovered: same cell, quieter. Mobile drops these entirely. */
@@ -193,7 +222,7 @@
       overflow-wrap: break-word;
       hyphens: none;
     }
-    .cell:not(.dim):hover .name,
+    .cell.lit:hover .name,
     .cell:has(.face:focus-visible) .name {
       color: var(--ground);
     }
