@@ -15,7 +15,7 @@
   const detail = $derived(element ? allDetails[element.name] : undefined);
   const family = $derived(element ? table.families.find((f) => f.col === (element.family ?? element.col)) : undefined);
   const siblings = $derived(
-    element ? table.elements.filter((e) => (e.family ?? e.col) === (element.family ?? element.col) && (e.lit || e.next)).sort((a, b) => a.z - b.z) : []
+    element ? table.elements.filter((e) => (e.family ?? e.col) === (element.family ?? element.col)).sort((a, b) => a.z - b.z) : []
   );
 
   // Keep the dialog's open state in sync with `element`.
@@ -64,6 +64,7 @@
       <div class="heading">
         <h2 id="element-modal-title" class="font-syne">{element.name}</h2>
         {#if family}<p class="family ibm-plex-mono-regular">Family {family.col} · {family.label}</p>{/if}
+        {#if !element.lit && !element.next}<p class="upnext notyet ibm-plex-mono-regular">Not yet · haven't used this one</p>{/if}
         {#if element.next}<p class="upnext ibm-plex-mono-regular"><span aria-hidden="true">✦</span> Up next · on my list to learn, not used yet</p>{/if}
       </div>
     </div>
@@ -233,6 +234,11 @@
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .upnext.notyet {
+    border-style: solid;
+    border-color: var(--rule);
+    color: var(--muted-warm);
   }
   .family {
     margin-top: 0.75rem;

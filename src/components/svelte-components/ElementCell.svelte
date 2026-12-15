@@ -3,14 +3,14 @@
    * One cell of the periodic table of tools.
    * - lit:  shipped with it (solid border, hover inverts)
    * - next: on the list to learn next (dashed, full strength, shown on mobile, opens details)
-   * - dim:  not discovered yet (faint, hidden from assistive tech, hidden on mobile)
+   * - dim:  not used yet (faint, hidden on mobile; opens details when a handler is given)
    */
   let { element, compact = false, current = false, onselect = undefined } = $props();
 
   const lit = $derived(Boolean(element.lit));
   const next = $derived(!lit && Boolean(element.next));
   // Shipped cells become buttons when someone is listening for a selection.
-  const interactive = $derived((lit || next) && !current && typeof onselect === "function");
+  const interactive = $derived(!current && typeof onselect === "function");
 </script>
 
 {#snippet face()}
@@ -43,7 +43,7 @@
   class:current
   aria-current={current ? "true" : undefined}
   style="--c:{element.col};--r:{element.row};--o:{element.family ?? element.col}"
-  aria-hidden={lit || next ? undefined : "true"}
+  aria-hidden={lit || next || interactive ? undefined : "true"}
 >
   {#if interactive}
     <button
@@ -241,6 +241,21 @@
     }
     .dim .sym {
       font-weight: 500;
+    }
+    /* Clickable, but still quieter than a used cell until pointed at. */
+    .dim.interactive:hover,
+    .dim.interactive:has(.face:focus-visible) {
+      border-color: var(--ink);
+    }
+    .dim.interactive:hover .z,
+    .dim.interactive:hover .sym,
+    .dim.interactive:hover .name,
+    .dim.interactive:has(.face:focus-visible) .sym,
+    .dim.interactive:has(.face:focus-visible) .name {
+      color: var(--ink);
+    }
+    .dim.interactive:hover .logo {
+      opacity: 1;
     }
   }
 
