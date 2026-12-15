@@ -971,7 +971,7 @@ const SHOW_RESET_BUTTON = false;
       setPressed(btnMode, isLight());
       setPressed(mBtnMode, isLight());
     }
-    function setMode(light, persist) {
+    function applyMode(light, persist) {
       document.documentElement.setAttribute(
         "data-mode",
         light ? "light" : "dark",
@@ -991,6 +991,33 @@ const SHOW_RESET_BUTTON = false;
         });
       }
       if (persist) announce((light ? "Light" : "Dark") + " mode");
+    }
+    // A click grows the new mode out of the toggle (View Transitions); anything else
+    // (OS change, first load) switches at once, as does a visitor who prefers less motion.
+    function setMode(light, persist, origin) {
+      var reduce =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (persist && origin && document.startViewTransition && !reduce) {
+        var r = origin.getBoundingClientRect();
+        var x = r.left + r.width / 2;
+        var y = r.top + r.height / 2;
+        var root = document.documentElement.style;
+        root.setProperty("--wipe-x", x + "px");
+        root.setProperty("--wipe-y", y + "px");
+        root.setProperty(
+          "--wipe-r",
+          Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+          ) + "px",
+        );
+        document.startViewTransition(function () {
+          applyMode(light, persist);
+        });
+      } else {
+        applyMode(light, persist);
+      }
     }
     // Follow the OS setting until the visitor makes a choice of their own.
     if (window.matchMedia) {
@@ -1033,7 +1060,7 @@ const SHOW_RESET_BUTTON = false;
     if (btnRst) btnRst.addEventListener("click", resetAll);
     if (btnMode)
       btnMode.addEventListener("click", function () {
-        setMode(!isLight(), true);
+        setMode(!isLight(), true, btnMode);
       });
 
     // ── Wire mobile buttons ───────────────────────────────────
@@ -1056,7 +1083,7 @@ const SHOW_RESET_BUTTON = false;
     if (mBtnRst) mBtnRst.addEventListener("click", resetAll);
     if (mBtnMode)
       mBtnMode.addEventListener("click", function () {
-        setMode(!isLight(), true);
+        setMode(!isLight(), true, mBtnMode);
       });
 
     // ── Flashlight HUD controls ───────────────────────────────
