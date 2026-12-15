@@ -163,6 +163,24 @@ body {
   overflow-x: hidden;
 }
 
+/* ── Text selection ─────────────────────────────────────── */
+/* A mid grey from the palette with ground-coloured text: readable in both modes, and it
+   still shows up inside the filled ink blocks (badges, hovered cells) where an ink
+   highlight would vanish. */
+::selection {
+  background: var(--muted-warm);
+  color: var(--ground);
+}
+::-moz-selection {
+  background: var(--muted-warm);
+  color: var(--ground);
+}
+/* Native controls (checkboxes, range sliders) and the text caret follow the theme too. */
+html {
+  accent-color: var(--ink);
+  caret-color: var(--ink);
+}
+
 /* ── Typographic Hierarchy ──────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--brand-font-display);
