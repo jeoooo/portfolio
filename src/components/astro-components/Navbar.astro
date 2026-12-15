@@ -19,7 +19,7 @@ const SHOW_RESET_BUTTON = false;
     height: 2rem;
     border: 1px solid transparent;
     background: transparent;
-    color: rgba(255, 255, 255, 0.45);
+    color: color-mix(in srgb, var(--ink) 45%, transparent);
     cursor: pointer;
     font-family: var(--brand-font-mono, monospace);
     font-size: 0.6rem;
@@ -32,16 +32,16 @@ const SHOW_RESET_BUTTON = false;
     flex-shrink: 0;
   }
   .nav-toggle-btn:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--ink) 25%, transparent);
   }
   .nav-toggle-btn[aria-pressed="true"] {
-    color: #000;
-    background: #fff;
-    border-color: #fff;
+    color: var(--ground);
+    background: var(--ink);
+    border-color: var(--ink);
   }
   .nav-toggle-btn:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -62,14 +62,14 @@ const SHOW_RESET_BUTTON = false;
     position: fixed;
     top: 3.25rem;
     right: 1rem;
-    background: rgba(0, 0, 0, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
     padding: 0.875rem 1rem;
     z-index: 51;
     display: none;
     min-width: 180px;
     font-family: var(--brand-font-mono, monospace);
-    color: #fff;
+    color: var(--ink);
   }
   #fl-hud.fl-hud-open {
     display: block;
@@ -78,7 +78,7 @@ const SHOW_RESET_BUTTON = false;
     display: flex;
     flex-direction: column;
     gap: 3px;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--ink) 70%, transparent);
     font-size: 0.65rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -86,7 +86,7 @@ const SHOW_RESET_BUTTON = false;
   }
   #fl-hud input[type="range"] {
     width: 100%;
-    accent-color: #fff;
+    accent-color: var(--ink);
     cursor: pointer;
   }
 
@@ -115,12 +115,12 @@ const SHOW_RESET_BUTTON = false;
     justify-content: space-between;
     padding: 0.75rem 1.5rem;
     border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
     background: transparent;
     font-family: var(--brand-font-mono, monospace);
     font-size: 0.7rem;
     letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.5);
+    color: color-mix(in srgb, var(--ink) 50%, transparent);
     cursor: pointer;
     width: 100%;
     text-align: left;
@@ -129,16 +129,16 @@ const SHOW_RESET_BUTTON = false;
       background-color 0.15s;
   }
   .mobile-toggle-item:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    color: var(--ink);
   }
   .mobile-toggle-item[aria-pressed="true"] {
-    color: #fff;
+    color: var(--ink);
   }
   .mobile-toggle-indicator {
     width: 7px;
     height: 7px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
     border-radius: 50%;
     flex-shrink: 0;
     transition:
@@ -146,8 +146,8 @@ const SHOW_RESET_BUTTON = false;
       border-color 0.15s;
   }
   .mobile-toggle-item[aria-pressed="true"] .mobile-toggle-indicator {
-    background: #fff;
-    border-color: #fff;
+    background: var(--ink);
+    border-color: var(--ink);
   }
 
   /* ═══════════════════════════════════════════════════════
@@ -331,7 +331,7 @@ const SHOW_RESET_BUTTON = false;
       <!-- Brand -->
       <a
         href="/portfolio"
-        class="font-syne text-xl font-normal text-white hover:text-gray-300 transition-colors"
+        class="font-syne text-xl font-bold text-white hover:text-gray-300 transition-colors"
       >
         jeoooo
       </a>
@@ -340,7 +340,7 @@ const SHOW_RESET_BUTTON = false;
       <div class="hidden sm:flex items-center">
         <a
           href="/portfolio/blog"
-          class="font-syne text-base text-white px-4 h-12 flex items-center hover:bg-white hover:text-black transition-colors duration-150"
+          class="font-syne text-base font-medium text-white px-4 h-12 flex items-center hover:bg-white hover:text-black transition-colors duration-150"
         >
           Blog
         </a>
@@ -348,6 +348,29 @@ const SHOW_RESET_BUTTON = false;
         <div
           class="flex items-center border-l border-white/20 ml-2 pl-2 gap-0.5"
         >
+          <!-- Colour mode: pressed = light -->
+          <button
+            id="toggle-mode"
+            class="nav-toggle-btn"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light / dark"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+            </svg>
+          </button>
+
           <!-- Flashlight -->
           {
             SHOW_FLASHLIGHT && (
@@ -488,10 +511,19 @@ const SHOW_RESET_BUTTON = false;
     >
       <a
         href="/portfolio/blog"
-        class="block px-6 py-4 font-syne text-white hover:bg-white hover:text-black transition-colors"
+        class="block px-6 py-4 font-syne font-medium text-white hover:bg-white hover:text-black transition-colors"
       >
         Blog
       </a>
+      <button
+        id="m-toggle-mode"
+        class="mobile-toggle-item"
+        aria-pressed="false"
+        aria-label="Light mode"
+      >
+        <span>Light mode</span>
+        <span class="mobile-toggle-indicator"></span>
+      </button>
       {
         SHOW_FLASHLIGHT && (
           <button
@@ -556,7 +588,7 @@ const SHOW_RESET_BUTTON = false;
         id="m-btn-reset"
         class="mobile-toggle-item"
         aria-label="Reset all toggles to default"
-        style="color:rgba(255,255,255,0.3)"
+        style="color:color-mix(in srgb, var(--ink) 30%, transparent)"
       >
         <span>Reset All</span><span></span>
       </button>
@@ -665,12 +697,14 @@ const SHOW_RESET_BUTTON = false;
     var btnW7 = document.getElementById("toggle-w7");
     var btnPT = document.getElementById("toggle-particles");
     var btnRst = document.getElementById("btn-reset");
+    var btnMode = document.getElementById("toggle-mode");
 
     var mBtnFL = document.getElementById("m-toggle-flashlight");
     var mBtnXP = document.getElementById("m-toggle-xp");
     var mBtnW7 = document.getElementById("m-toggle-w7");
     var mBtnPT = document.getElementById("m-toggle-particles");
     var mBtnRst = document.getElementById("m-btn-reset");
+    var mBtnMode = document.getElementById("m-toggle-mode");
 
     var flBright = document.getElementById("fl-brightness");
     var flRad = document.getElementById("fl-radius");
@@ -693,7 +727,7 @@ const SHOW_RESET_BUTTON = false;
         dot.style.background = on
           ? document.body.getAttribute("data-theme")
             ? "#000"
-            : "#fff"
+            : "var(--ink)"
           : "transparent";
     }
 
@@ -825,13 +859,17 @@ const SHOW_RESET_BUTTON = false;
       var reduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
+      var ink =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--ink")
+          .trim() || "#ffffff";
       return tsParticles
         .load("particles-container", {
           background: { color: "transparent" },
           detectRetina: true,
           particles: {
             number: { value: reduced ? 0 : mobile ? 20 : 70 },
-            color: { value: "#ffffff" },
+            color: { value: ink },
             shape: { type: "circle" },
             opacity: { value: 0.25 },
             size: { value: { min: 1, max: 3 } },
@@ -839,7 +877,7 @@ const SHOW_RESET_BUTTON = false;
             links: {
               enable: !mobile && !reduced,
               distance: 140,
-              color: "#ffffff",
+              color: ink,
               opacity: 0.08,
               width: 1,
             },
@@ -922,6 +960,78 @@ const SHOW_RESET_BUTTON = false;
       announce("Particles " + (on ? "on" : "off"));
     }
 
+    // ── Colour mode ───────────────────────────────────────────
+    // Head.astro sets data-mode before first paint; this keeps the buttons, the saved
+    // choice and the particle colour in step with it. Reset-all leaves the mode alone.
+    var MODE_KEY = "portfolio-mode";
+    function isLight() {
+      return document.documentElement.getAttribute("data-mode") === "light";
+    }
+    function syncModeButtons() {
+      setPressed(btnMode, isLight());
+      setPressed(mBtnMode, isLight());
+    }
+    function applyMode(light, persist) {
+      document.documentElement.setAttribute(
+        "data-mode",
+        light ? "light" : "dark",
+      );
+      if (persist) {
+        try {
+          localStorage.setItem(MODE_KEY, light ? "light" : "dark");
+        } catch (e) {}
+      }
+      syncModeButtons();
+      // Particles are drawn on a canvas, so they need rebuilding in the new ink colour.
+      if (state.pt && ptLoaded) {
+        destroyParticles();
+        initParticles().then(function () {
+          ptLoaded = true;
+          ptEl.classList.add("p-active");
+        });
+      }
+      if (persist) announce((light ? "Light" : "Dark") + " mode");
+    }
+    // A click grows the new mode out of the toggle (View Transitions); anything else
+    // (OS change, first load) switches at once, as does a visitor who prefers less motion.
+    function setMode(light, persist, origin) {
+      var reduce =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (persist && origin && document.startViewTransition && !reduce) {
+        var r = origin.getBoundingClientRect();
+        var x = r.left + r.width / 2;
+        var y = r.top + r.height / 2;
+        var root = document.documentElement.style;
+        root.setProperty("--wipe-x", x + "px");
+        root.setProperty("--wipe-y", y + "px");
+        root.setProperty(
+          "--wipe-r",
+          Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+          ) + "px",
+        );
+        document.startViewTransition(function () {
+          applyMode(light, persist);
+        });
+      } else {
+        applyMode(light, persist);
+      }
+    }
+    // Follow the OS setting until the visitor makes a choice of their own.
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)");
+      var onScheme = function (e) {
+        var saved = null;
+        try {
+          saved = localStorage.getItem(MODE_KEY);
+        } catch (err) {}
+        if (!saved) setMode(e.matches, false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onScheme);
+    }
+
     // ── Reset ─────────────────────────────────────────────────
     function resetAll() {
       setFlashlight(false);
@@ -948,6 +1058,10 @@ const SHOW_RESET_BUTTON = false;
         setParticles(!state.pt);
       });
     if (btnRst) btnRst.addEventListener("click", resetAll);
+    if (btnMode)
+      btnMode.addEventListener("click", function () {
+        setMode(!isLight(), true, btnMode);
+      });
 
     // ── Wire mobile buttons ───────────────────────────────────
     if (mBtnFL)
@@ -967,6 +1081,10 @@ const SHOW_RESET_BUTTON = false;
         setParticles(!state.pt);
       });
     if (mBtnRst) mBtnRst.addEventListener("click", resetAll);
+    if (mBtnMode)
+      mBtnMode.addEventListener("click", function () {
+        setMode(!isLight(), true, mBtnMode);
+      });
 
     // ── Flashlight HUD controls ───────────────────────────────
     if (flBright)
@@ -1040,6 +1158,7 @@ const SHOW_RESET_BUTTON = false;
     setPressed(mBtnW7, state.w7);
     setPressed(btnPT, state.pt);
     setPressed(mBtnPT, state.pt);
+    syncModeButtons();
     // Then activate features
     if (state.fl) enableFlashlight();
     if (state.xp) activateTheme("xp");

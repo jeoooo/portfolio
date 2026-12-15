@@ -37,7 +37,7 @@
     {#each education as edu (edu.degree)}
       <div class="row" style="text-align: left">
         <p class="text-xl sm:text-2xl font-extrabold font-syne leading-tight">
-          {edu.institution} <span class="font-normal text-gray-400">· {edu.duration}</span>
+          {edu.institution} <span class="font-light text-gray-400">· {edu.duration}</span>
         </p>
         <p class="small">{edu.degree}</p>
       </div>
@@ -69,8 +69,8 @@
     position: relative;
     height: var(--fs);
     overflow: hidden;
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
   }
   .big {
     position: absolute;
@@ -80,7 +80,7 @@
     font-size: var(--fs);
     letter-spacing: -0.06em;
     white-space: nowrap;
-    color: #000;
+    color: var(--ground);
   }
   @media (min-width: 640px) {
     .big { left: 0; }
@@ -92,15 +92,15 @@
     inset: 0;
     opacity: 0.55;
     background-image:
-      radial-gradient(circle, #000 0 1px, transparent 1.5px),
-      radial-gradient(circle, #000 0 1.5px, transparent 2px),
-      radial-gradient(circle, #000 0 1px, transparent 1.5px);
+      radial-gradient(circle, var(--ground) 0 1px, transparent 1.5px),
+      radial-gradient(circle, var(--ground) 0 1.5px, transparent 2px),
+      radial-gradient(circle, var(--ground) 0 1px, transparent 1.5px);
     background-size: 137px 89px, 211px 173px, 97px 151px;
     background-position: 12px 20px, 80px 60px, 40px 110px;
   }
 
   .row {
-    border-top: 1px solid #fff;
+    border-top: 1px solid var(--ink);
     padding: 0.875rem 0 1.5rem;
     min-height: 5.75rem;
   }
@@ -108,7 +108,7 @@
   .small {
     margin-top: 0.125rem;
     font-size: var(--text-sm);
-    color: #9ca3af;
+    color: var(--muted);
     line-height: 1.5;
   }
 </style>

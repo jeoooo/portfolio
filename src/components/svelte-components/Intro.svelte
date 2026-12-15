@@ -1,6 +1,7 @@
 <script>
   import socials from "../../data/socials.json";
   import BohrAtom from "./BohrAtom.svelte";
+  import Constellation from "./Constellation.svelte";
 
   // Self-hosted constellation art lives in /public; respect the site's base path.
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -21,7 +22,7 @@
     </div>
 
     <div class="shader" aria-hidden="true">
-      <img src={constellation} alt="" width="848" height="848" />
+      <Constellation src={constellation} />
     </div>
 
     <div class="cell-bottom">
@@ -42,7 +43,7 @@
             rel="noopener noreferrer"
             class="group flex items-center gap-2 px-3 py-2 border border-white text-xs ibm-plex-mono-regular text-white hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black focus-visible:outline-none transition-colors duration-150 min-w-0"
           >
-            <img class="h-4 w-4 object-contain flex-shrink-0 group-hover:invert group-focus-visible:invert" alt="" src={social.icon_name} />
+            <img class="social-icon h-4 w-4 object-contain flex-shrink-0" alt="" src={social.icon_name} />
             <span class="truncate">{social.name}</span>
           </a>
         {/each}
@@ -62,8 +63,8 @@
     aspect-ratio: 1 / 1;
     /* On narrow screens the content can outgrow a square; let the cell grow instead of clipping. */
     min-height: fit-content;
-    border: 8px solid #fff;
-    background: #000;
+    border: 8px solid var(--ink);
+    background: var(--ground);
   }
 
   .cell-top,
@@ -84,8 +85,8 @@
     justify-content: center;
     width: 4rem;
     height: 4rem;
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
     padding: 0.25rem;
     /* Ring strokes need more weight on the white tile than on black. */
     --bohr-ring-opacity: 0.85;
@@ -99,7 +100,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
 
   .shader {
@@ -112,13 +113,17 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
   }
+  :global(html[data-mode="light"]) .shader {
+    opacity: 1;
+  }
 
-  .shader img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
+  /* Social icons are authored white. */
+  .social-icon {
+    filter: var(--icon-filter);
+  }
+  .group:hover .social-icon,
+  .group:focus-visible .social-icon {
+    filter: var(--icon-filter-hover);
   }
 
   .cell-bottom {
@@ -128,7 +133,7 @@
   .bar {
     height: 4px;
     width: 6rem;
-    background: #fff;
+    background: var(--ink);
     margin: 1rem 0 1.25rem;
   }
 

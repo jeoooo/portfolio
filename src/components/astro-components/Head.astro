@@ -3,12 +3,14 @@ import '../../styles/global.css';
 
 // Helvetica Neue, self-hosted from /public/fonts. Weights follow each file's measured
 // stroke thickness. URLs include the site base path (needed in dev and production).
+// Only Light (300) to Heavy (800) are loaded; the UltraLight, Thin and Black files stay in
+// /public/fonts but nothing on the site requests them.
 const fontBase = import.meta.env.BASE_URL.replace(/\/$/, "") + "/fonts";
 const faces = [
-  ["UltraLight", 100, "normal"], ["Thin", 200, "normal"], ["Light", 300, "normal"],
+  ["Light", 300, "normal"],
   ["Roman", 400, "normal"], ["Medium", 500, "normal"], ["Bold", 700, "normal"],
   ["Heavy", 800, "normal"],
-  ["UltraLightItalic", 100, "italic"], ["ThinItalic", 200, "italic"], ["LightItalic", 300, "italic"],
+  ["LightItalic", 300, "italic"],
   ["Italic", 400, "italic"], ["MediumItalic", 500, "italic"], ["BoldItalic", 700, "italic"],
   ["HeavyItalic", 800, "italic"],
 ];
@@ -20,6 +22,19 @@ const fontFaceCss = faces
 ---
 
 <meta charset="utf-8" />
+<!-- Colour mode, set before first paint so a light-mode visitor never sees a dark flash.
+     A saved choice wins; otherwise the OS preference decides. Navbar.astro owns the toggle. -->
+<script is:inline>
+  (function () {
+    var m = null;
+    try { m = localStorage.getItem("portfolio-mode"); } catch (e) {}
+    if (m !== "light" && m !== "dark") {
+      m = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-mode", m);
+  })();
+</script>
+<meta name="color-scheme" content="dark light" />
 <link rel="icon" type="image/gif" href="https://c.tenor.com/oZU8_qYQ-oEAAAAC/iwakura-lain.gif" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />

@@ -6,7 +6,7 @@
   <h2 class="font-extrabold font-syne uppercase mb-8 sm:mb-12 leading-none" style="font-size: clamp(2rem, 8vw, 3.75rem);">About Me</h2>
 
   <div class="max-w-2xl">
-    <p class="text-base sm:text-lg ibm-plex-sans-regular leading-relaxed text-white">
+    <p class="text-base sm:text-lg ibm-plex-sans-light leading-relaxed text-white">
       {about.aboutMe}
     </p>
   </div>
