@@ -134,16 +134,9 @@
         s.hover += (target - s.hover) * 0.14;
         const lean = (6 * s.hover) / dist;
         const sx = s.X + dx * lean, sy = s.Y + dy * lean;
-        // Twinkle: a soft halo that blooms, then the star itself swells and brightens.
-        if (e > 0.02) {
-          g.globalAlpha = (light ? 0.22 : 0.3) * e;
-          g.beginPath(); g.arc(sx, sy, s.w * 6 * e + 2, 0, 7); g.fill();
-          g.globalAlpha = (light ? 0.35 : 0.55) * e;
-          g.beginPath(); g.arc(sx, sy, s.w * 3 * e + 1, 0, 7); g.fill();
-        }
         g.globalAlpha = Math.min(1, starA + 0.3 * e + 0.3 * s.hover);
         g.beginPath();
-        g.arc(sx, sy, (s.w / 2) * starR * (1 + 1.6 * e + 1.1 * s.hover), 0, 7);
+        g.arc(sx, sy, (s.w / 2) * starR * (1 + 0.6 * e + 1.1 * s.hover), 0, 7);
         g.fill();
       }
 
@@ -153,7 +146,7 @@
         let e = env(s.tw, now);
         if (e < 0) { s.tw = null; e = 0; }
         g.globalAlpha = Math.min(1, (light ? 0.7 : 0.5) + 0.5 * e);
-        const r = 5 * (0.85 + 1.1 * e);
+        const r = 5 * (0.85 + 0.4 * e);
         g.save();
         g.translate(s.x, s.y);
         g.rotate((Math.PI / 4) * e);
@@ -166,8 +159,8 @@
       // Twinkle at truly random moments: no period, a handful alive at once.
       if (now >= nextSpawn) {
         const pick = twinklers[Math.floor(Math.random() * twinklers.length)];
-        if (!pick.tw) pick.tw = { t0: now, dur: 1800 + Math.random() * 3200 };
-        nextSpawn = now - Math.log(1 - Math.random()) * 220; // exponential gaps, mean 220ms
+        if (!pick.tw) pick.tw = { t0: now, dur: 1500 + Math.random() * 3000 };
+        nextSpawn = now - Math.log(1 - Math.random()) * 320; // exponential gaps, mean 320ms
       }
       draw(now);
       raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
