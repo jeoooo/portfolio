@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [svelte()],
   vite: { plugins: [tailwindcss()] },
   site: 'https://jeoooo.github.io',
-  base: 'portfolio',
+  // SITE_BASE lets a staging copy live at another path (e.g. portfolio-staging); production stays 'portfolio'.
+  base: process.env.SITE_BASE || 'portfolio',
   output: 'static',
 });
