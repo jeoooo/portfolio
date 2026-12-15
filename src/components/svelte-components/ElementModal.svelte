@@ -3,7 +3,7 @@
   import ElementCell from "./ElementCell.svelte";
   import table from "../../data/periodicTable.json";
   import allDetails from "../../data/elementDetails.json";
-  import { reveal } from "./reveal.svelte.js";
+  import { reveal, visitSeed } from "./reveal.svelte.js";
 
   /**
    * Details for one element of the tools table, in a native <dialog>.
@@ -30,8 +30,8 @@
   // them); not-yet tools locked. "Reveal all details" lifts the limits.
   const level = $derived(!element ? "full" : element.lit || reveal.all ? "full" : element.next ? "partial" : "locked");
 
-  // For an up-next tool, which fields are readable is picked "at random" but seeded by the
-  // tool's name, so each tool always shows the same few and does not reshuffle on every open.
+  // For an up-next tool, which fields are readable is random per page load: seeded by the tool's
+  // name plus a seed drawn once per visit, so it holds steady while browsing and reshuffles on reload.
   function seeded(name) {
     let h = 2166136261;
     for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
@@ -64,7 +64,7 @@
         ].filter(([, v]) => v && v !== "n/a")
       : []
   );
-  const known = $derived(level === "partial" && element ? pickKnown(element.name, fields.map(([t]) => t)) : null);
+  const known = $derived(level === "partial" && element ? pickKnown(`${element.name}:${visitSeed}`, fields.map(([t]) => t)) : null);
   const hides = (term) => known !== null && !known.has(term);
 
   const facts = $derived(fields.filter(([term]) => term !== "Definition"));

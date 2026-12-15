@@ -3,6 +3,10 @@
 // not-yet tools locked. `all` lifts that for visitors who want every fact.
 const KEY = "portfolio-reveal-all";
 
+// Drawn once per page load. Up-next tools pick their readable fields from this, so the pick
+// is stable while someone browses and changes the next time the page loads.
+export const visitSeed = Math.floor(Math.random() * 4294967296);
+
 export const reveal = $state({ all: false });
 
 export function loadReveal() {
