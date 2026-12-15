@@ -29,21 +29,45 @@
   // What the visitor sees: used tools in full; up-next tools in part (I am still exploring
   // them); not-yet tools locked. "Reveal all details" lifts the limits.
   const level = $derived(!element ? "full" : element.lit || reveal.all ? "full" : element.next ? "partial" : "locked");
-  const known = ["Category", "Written in"]; // what I would know of a tool I have only started on
 
-  const facts = $derived(
+  // For an up-next tool, which fields are readable is picked "at random" but seeded by the
+  // tool's name, so each tool always shows the same few and does not reshuffle on every open.
+  function seeded(name) {
+    let h = 2166136261;
+    for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return () => {
+      h = Math.imul(h ^ (h >>> 15), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+  }
+  function pickKnown(name, fields) {
+    const rand = seeded(name);
+    const order = [...fields];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    // Two or three fields are readable; at least one stays hidden.
+    const count = Math.min(order.length - 1, 2 + Math.floor(rand() * 2));
+    return new Set(order.slice(0, Math.max(1, count)));
+  }
+  const fields = $derived(
     detail
       ? [
+          ["Definition", detail.summary],
           ["Category", detail.category],
           ["Created by", detail.creator],
           ["First release", detail.firstReleased],
           ["License", detail.license],
           ["Written in", detail.writtenIn],
-        ]
-          .filter(([, v]) => v && v !== "n/a")
-          .map(([term, value]) => [term, value, level === "partial" && !known.includes(term)])
+        ].filter(([, v]) => v && v !== "n/a")
       : []
   );
+  const known = $derived(level === "partial" && element ? pickKnown(element.name, fields.map(([t]) => t)) : null);
+  const hides = (term) => known !== null && !known.has(term);
+
+  const facts = $derived(fields.filter(([term]) => term !== "Definition"));
 </script>
 
 <!-- Clicking the backdrop (the dialog element itself) closes it; Esc is native. -->
@@ -96,11 +120,15 @@
             <p class="hint ibm-plex-mono-regular">Tick “Reveal all details” above the table to read the facts anyway.</p>
           </div>
         {:else if detail}
-          <p class="about">{detail.summary}</p>
+          {#if hides("Definition")}
+            <p class="about pending"><span aria-hidden="true">▒▒▒▒▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒▒▒ ▒▒▒▒▒▒</span><span class="sr-only">Definition not explored yet</span></p>
+          {:else}
+            <p class="about">{detail.summary}</p>
+          {/if}
           <dl>
-            {#each facts as [term, value, hidden] (term)}
+            {#each facts as [term, value] (term)}
               <dt class="ibm-plex-mono-regular">{term}</dt>
-              {#if hidden}
+              {#if hides(term)}
                 <dd class="pending"><span aria-hidden="true">▒▒▒▒▒▒</span><span class="sr-only">Not explored yet</span></dd>
               {:else}
                 <dd>{value}</dd>
@@ -108,7 +136,7 @@
             {/each}
           </dl>
           {#if level === "partial"}
-            <p class="hint ibm-plex-mono-regular">Still exploring this one, so the rest is blank for now.</p>
+            <p class="hint ibm-plex-mono-regular">Still exploring this one, so some of it is blank for now.</p>
           {/if}
         {:else}
           <p class="about">No details written for this one yet.</p>
@@ -273,6 +301,7 @@
     letter-spacing: 0.06em;
     color: var(--muted-warm);
   }
+  .about.pending,
   dd.pending {
     color: var(--muted-warm);
     letter-spacing: 0.1em;
