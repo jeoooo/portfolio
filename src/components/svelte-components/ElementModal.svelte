@@ -3,6 +3,7 @@
   import ElementCell from "./ElementCell.svelte";
   import table from "../../data/periodicTable.json";
   import allDetails from "../../data/elementDetails.json";
+  import { reveal } from "./reveal.svelte.js";
 
   /**
    * Details for one element of the tools table, in a native <dialog>.
@@ -25,6 +26,11 @@
     else if (!element && dialog.open) dialog.close();
   });
 
+  // What the visitor sees: used tools in full; up-next tools in part (I am still exploring
+  // them); not-yet tools locked. "Reveal all details" lifts the limits.
+  const level = $derived(!element ? "full" : element.lit || reveal.all ? "full" : element.next ? "partial" : "locked");
+  const known = ["Category", "Written in"]; // what I would know of a tool I have only started on
+
   const facts = $derived(
     detail
       ? [
@@ -33,7 +39,9 @@
           ["First release", detail.firstReleased],
           ["License", detail.license],
           ["Written in", detail.writtenIn],
-        ].filter(([, v]) => v && v !== "n/a")
+        ]
+          .filter(([, v]) => v && v !== "n/a")
+          .map(([term, value]) => [term, value, level === "partial" && !known.includes(term)])
       : []
   );
 </script>
@@ -78,14 +86,30 @@
       </div>
 
       <div class="info">
-        {#if detail}
+        {#if level === "locked"}
+          <div class="locked">
+            <svg class="lock" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <p class="about">Locked. I haven't learned {element.name} yet, so there's nothing honest to say about it.</p>
+            <p class="hint ibm-plex-mono-regular">Tick “Reveal all details” above the table to read the facts anyway.</p>
+          </div>
+        {:else if detail}
           <p class="about">{detail.summary}</p>
           <dl>
-            {#each facts as [term, value] (term)}
+            {#each facts as [term, value, hidden] (term)}
               <dt class="ibm-plex-mono-regular">{term}</dt>
-              <dd>{value}</dd>
+              {#if hidden}
+                <dd class="pending"><span aria-hidden="true">▒▒▒▒▒▒</span><span class="sr-only">Not explored yet</span></dd>
+              {:else}
+                <dd>{value}</dd>
+              {/if}
             {/each}
           </dl>
+          {#if level === "partial"}
+            <p class="hint ibm-plex-mono-regular">Still exploring this one, so the rest is blank for now.</p>
+          {/if}
         {:else}
           <p class="about">No details written for this one yet.</p>
         {/if}
@@ -103,10 +127,10 @@
           </ul>
         </div>
       {/if}
-      {#if detail}
+      {#if detail && level !== "locked"}
         <div class="links ibm-plex-mono-regular">
           {#if detail.docs}<a href={detail.docs} target="_blank" rel="noopener noreferrer">Documentation ↗</a>{/if}
-          {#if detail.repo}<a href={detail.repo} target="_blank" rel="noopener noreferrer">Source ↗</a>{/if}
+          {#if detail.repo && level === "full"}<a href={detail.repo} target="_blank" rel="noopener noreferrer">Source ↗</a>{/if}
         </div>
       {/if}
     </div>
@@ -234,6 +258,32 @@
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .locked {
+    padding: 1.5rem 0;
+  }
+  .lock {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--muted-warm);
+  }
+  .hint {
+    margin-top: 1rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--muted-warm);
+  }
+  dd.pending {
+    color: var(--muted-warm);
+    letter-spacing: 0.1em;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .upnext.notyet {
     border-style: solid;

@@ -1,6 +1,8 @@
 <script>
   import ElementCell from "./ElementCell.svelte";
   import table from "../../data/periodicTable.json";
+  import { onMount } from "svelte";
+  import { reveal, loadReveal, setReveal } from "./reveal.svelte.js";
 
   const { families, gaps, elements } = table;
 
@@ -10,6 +12,9 @@
   // Mobile: one heading per family that has at least one lit element.
   const litCols = new Set(elements.filter((e) => e.lit || e.next).map((e) => e.family ?? e.col));
   const mobileHeadings = families.filter((f) => litCols.has(f.col));
+
+  // A saved "reveal all" choice is read after hydration so server and client markup match.
+  onMount(loadReveal);
 </script>
 
 <div>
@@ -17,6 +22,13 @@
     <li><i class="key used"></i>Used</li>
     <li><i class="key next"><b aria-hidden="true">✦</b></i>Up next</li>
     <li class="not-yet"><i class="key off"></i>Not yet</li>
+    <li class="reveal">
+      <label>
+        <input type="checkbox" checked={reveal.all} onchange={(e) => setReveal(e.currentTarget.checked)} />
+        <span class="box" aria-hidden="true"></span>
+        Reveal all details
+      </label>
+    </li>
   </ul>
 
   <div class="axis ibm-plex-mono-regular" aria-hidden="true">
@@ -97,6 +109,46 @@
   }
   .key.off {
     border: 1px solid var(--rule);
+  }
+  .legend .reveal {
+    margin-left: auto;
+  }
+  .reveal label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .reveal input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .reveal .box {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--ink);
+  }
+  .reveal input:checked + .box {
+    background: var(--ink);
+  }
+  .reveal input:checked + .box::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 0;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ground);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .reveal input:focus-visible + .box {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
   /* Mobile hides the undiscovered cells, so the key for them goes too. */
   .not-yet {
