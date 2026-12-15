@@ -21,6 +21,9 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
       - name: Install, build, and upload your site
+        env:
+          # Unset on production (base stays "portfolio"); the staging repo sets SITE_BASE=portfolio-staging.
+          SITE_BASE: ${{ vars.SITE_BASE }}
         uses: withastro/action@v2
         with:
           node-version: 24
