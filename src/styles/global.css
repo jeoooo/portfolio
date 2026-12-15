@@ -106,14 +106,14 @@
 
 /* ── Light mode ─────────────────────────────────────────── */
 html[data-mode="light"] {
-  --ink: #000000;
-  --ground: #ffffff;
-  --muted: #52525b;        /* 7.7:1 on white */
-  --muted-soft: #3f3f46;
-  --muted-warm: #5f5d57;
-  --rule: #d4d2cc;
-  --scrim: rgb(255 255 255 / 0.85);
-  --surface: #f4f4f5;
+  --ink: #1b1a17;            /* warm near-black, not pure #000 */
+  --ground: #fdf6e3;         /* Solarized base3: a warm paper white that is easier on the eyes */
+  --muted: #5b5a52;        /* 6.4:1 on the paper ground */
+  --muted-soft: #45443d;
+  --muted-warm: #625f55;
+  --rule: #ddd6c1;
+  --scrim: rgb(253 246 227 / 0.88);
+  --surface: #eee8d5;      /* Solarized base2 */
   --icon-filter: invert(1);
   --icon-filter-hover: none;
   --logo-filter: brightness(0);
@@ -126,10 +126,10 @@ html[data-mode="light"] {
 
   /* The markup uses Tailwind's text-white / bg-black / border-white / text-gray-*.
      Re-pointing the palette variables flips all of them, opacity variants included. */
-  --color-white: #000000;
-  --color-black: #ffffff;
-  --color-gray-300: #3f3f46;
-  --color-gray-400: #52525b;
+  --color-white: #1b1a17;
+  --color-black: #fdf6e3;
+  --color-gray-300: #45443d;
+  --color-gray-400: #5b5a52;
 }
 
 /* Tailwind's weight names outside Light-to-Heavy resolve to the nearest weight inside it. */
