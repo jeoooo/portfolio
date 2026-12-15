@@ -252,3 +252,102 @@ p {
 .legacy-plex-sans    { font-family: var(--legacy-font-sans); }
 .legacy-plex-mono    { font-family: var(--legacy-font-mono); }
 .legacy-syne-display { font-family: var(--legacy-font-display); font-optical-sizing: auto; }
+
+/* ── Motion ─────────────────────────────────────────────── */
+/* Four ideas, all reversible, all opacity/transform (the accordion animates block-size).
+   Script in src/scripts/motion.js marks the elements; with no script, a script error or
+   prefers-reduced-motion nothing here applies and the page is fully visible. */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 01 Reveal: headings, text and accordions rise 14px and fade in; leaving mirrors it.
+     --d (in) and --x (out) are staggered by the script, last item out first. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.48s var(--ease-out) var(--x, 0s), transform 0.48s var(--ease-out) var(--x, 0s);
+  }
+  [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--d, 0s);
+  }
+
+  /* 01b The section's top rule draws in from the left and retracts last. It is painted as a
+     background under the (transparent) border so overflow-hidden sections do not clip it. */
+  section[data-rule] {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: 0 0;
+    background-size: 0% 2px;
+    transition: background-size 0.7s var(--ease-out) 0.5s;
+  }
+  section[data-rule][data-in] {
+    background-size: 100% 2px;
+    transition-delay: 0s;
+  }
+
+  /* 03 Cascade: table cells arrive on a diagonal (column + row) and leave in the opposite
+     order. Below 1100px the table is a list grouped by family, so it staggers by family. */
+  [data-cascade] > .cell {
+    --d: calc(var(--o, 0) * 40ms);
+    --x: calc((18 - var(--o, 0)) * 40ms);
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.4s var(--ease-out) var(--x), transform 0.4s var(--ease-out) var(--x),
+      background 0.15s, color 0.15s;
+  }
+  @media (min-width: 1100px) {
+    [data-cascade] > .cell {
+      --d: calc((var(--c, 0) + var(--r, 0)) * 35ms);
+      --x: calc((30 - var(--c, 0) - var(--r, 0)) * 35ms);
+    }
+  }
+  [data-cascade][data-in] > .cell {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--d), var(--d), 0s, 0s;
+  }
+  /* Not-yet cells rest at .7 in ElementCell; keep that when they arrive. */
+  [data-cascade][data-in] > .cell.dim {
+    opacity: 0.7;
+  }
+
+  /* 04 Accordion: the panel grows to its own height and closes on the same curve.
+     Needs ::details-content and interpolate-size; elsewhere it simply opens instantly. */
+  details.acc {
+    interpolate-size: allow-keywords;
+  }
+  details.acc::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.32s var(--ease-io), content-visibility 0.32s var(--ease-io) allow-discrete;
+  }
+  details.acc[open]::details-content {
+    block-size: auto;
+  }
+
+  /* 08 Theme wipe: the new mode grows out of the toggle button (View Transitions API).
+     The origin and radius are set by the toggle in Navbar.astro. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: mode-wipe 0.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+  @keyframes mode-wipe {
+    from {
+      clip-path: circle(0 at var(--wipe-x, 100%) var(--wipe-y, 0));
+    }
+    to {
+      clip-path: circle(var(--wipe-r, 150vmax) at var(--wipe-x, 100%) var(--wipe-y, 0));
+    }
+  }
+}
