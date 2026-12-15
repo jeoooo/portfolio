@@ -113,6 +113,9 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 50%, rgba(0, 0, 0, 0.3) 72%, transparent 90%);
   }
+  :global(html[data-mode="light"]) .shader {
+    opacity: 1;
+  }
 
   /* Social icons are authored white. */
   .social-icon {

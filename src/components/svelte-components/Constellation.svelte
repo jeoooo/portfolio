@@ -51,12 +51,19 @@
     const g = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let ink = "#fff";
+    // Ink on pale paper reads weaker than light on black, so light mode draws everything stronger.
+    let light = false, edgeA = 0.3, starA = 0.7, edgeW = 0.7, starR = 1;
     let w = 0, h = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
     let px = -9999, py = -9999, hot = false;
     let visible = true, raf = 0, nextSpawn = 0;
 
     const readInk = () => {
       ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#fff";
+      light = document.documentElement.getAttribute("data-mode") === "light";
+      edgeA = light ? 0.55 : 0.3;
+      starA = light ? 0.9 : 0.7;
+      edgeW = light ? 0.95 : 0.7;
+      starR = light ? 1.35 : 1;
     };
     const resize = () => {
       const r = box.getBoundingClientRect();
@@ -100,8 +107,8 @@
       }
 
       // lines: brighten near the pointer
-      g.lineWidth = 0.7;
-      g.globalAlpha = 0.3;
+      g.lineWidth = edgeW;
+      g.globalAlpha = edgeA;
       g.beginPath();
       const hotEdges = [];
       for (const [a, b] of edges) {
@@ -113,8 +120,8 @@
       }
       g.stroke();
       for (const [a, b, k] of hotEdges) {
-        g.globalAlpha = 0.3 + 0.6 * k * k;
-        g.lineWidth = 0.7 + k;
+        g.globalAlpha = Math.min(1, edgeA + 0.6 * k * k);
+        g.lineWidth = edgeW + k;
         g.beginPath(); g.moveTo(a.X, a.Y); g.lineTo(b.X, b.Y); g.stroke();
       }
 
@@ -126,19 +133,27 @@
         const target = hot ? smooth(Math.max(0, 1 - dist / RADIUS)) : 0;
         s.hover += (target - s.hover) * 0.14;
         const lean = (6 * s.hover) / dist;
-        g.globalAlpha = Math.min(1, 0.7 + 0.3 * e + 0.3 * s.hover);
+        const sx = s.X + dx * lean, sy = s.Y + dy * lean;
+        // Twinkle: a soft halo that blooms, then the star itself swells and brightens.
+        if (e > 0.02) {
+          g.globalAlpha = (light ? 0.22 : 0.3) * e;
+          g.beginPath(); g.arc(sx, sy, s.w * 6 * e + 2, 0, 7); g.fill();
+          g.globalAlpha = (light ? 0.35 : 0.55) * e;
+          g.beginPath(); g.arc(sx, sy, s.w * 3 * e + 1, 0, 7); g.fill();
+        }
+        g.globalAlpha = Math.min(1, starA + 0.3 * e + 0.3 * s.hover);
         g.beginPath();
-        g.arc(s.X + dx * lean, s.Y + dy * lean, (s.w / 2) * (1 + 0.6 * e + 1.1 * s.hover), 0, 7);
+        g.arc(sx, sy, (s.w / 2) * starR * (1 + 1.6 * e + 1.1 * s.hover), 0, 7);
         g.fill();
       }
 
       // sparkle crosses
-      g.lineWidth = 0.8;
+      g.lineWidth = light ? 1.1 : 0.8;
       for (const s of sparks) {
         let e = env(s.tw, now);
         if (e < 0) { s.tw = null; e = 0; }
-        g.globalAlpha = 0.5 + 0.5 * e;
-        const r = 5 * (0.85 + 0.4 * e);
+        g.globalAlpha = Math.min(1, (light ? 0.7 : 0.5) + 0.5 * e);
+        const r = 5 * (0.85 + 1.1 * e);
         g.save();
         g.translate(s.x, s.y);
         g.rotate((Math.PI / 4) * e);
@@ -151,8 +166,8 @@
       // Twinkle at truly random moments: no period, a handful alive at once.
       if (now >= nextSpawn) {
         const pick = twinklers[Math.floor(Math.random() * twinklers.length)];
-        if (!pick.tw) pick.tw = { t0: now, dur: 1500 + Math.random() * 3000 };
-        nextSpawn = now - Math.log(1 - Math.random()) * 320; // exponential gaps, mean 320ms
+        if (!pick.tw) pick.tw = { t0: now, dur: 1800 + Math.random() * 3200 };
+        nextSpawn = now - Math.log(1 - Math.random()) * 220; // exponential gaps, mean 220ms
       }
       draw(now);
       raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
