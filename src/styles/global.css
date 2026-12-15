@@ -26,14 +26,14 @@
   /* Icons are authored white; this flips them to ink on the current ground. */
   --icon-filter: none;
   --icon-filter-hover: invert(1);
-  /* Colour logos in the periodic table, resting / on a hovered (inverted) cell, and the
-     single-colour dark SVGs that need forcing to the ink colour. */
-  --logo-filter: grayscale(1);
-  --logo-filter-hover: grayscale(1) invert(1);
+  /* Every periodic-table logo is flattened to one silhouette in the ink colour (and the
+     ground colour on a hovered cell), so mixed-colour source icons all read the same. */
+  --logo-filter: brightness(0) invert(1);
+  --logo-filter-hover: brightness(0);
   --logo-mono-filter: brightness(0) invert(1);
   --logo-mono-filter-hover: brightness(0);
   /* Logos on the filled tile in the element modal. */
-  --tile-logo-filter: grayscale(1) invert(1);
+  --tile-logo-filter: brightness(0);
   --tile-logo-mono-filter: brightness(0);
   color-scheme: dark;
 
@@ -116,7 +116,7 @@ html[data-mode="light"] {
   --surface: #f4f4f5;
   --icon-filter: invert(1);
   --icon-filter-hover: none;
-  --logo-filter: grayscale(1) brightness(0.7);
+  --logo-filter: brightness(0);
   --logo-filter-hover: brightness(0) invert(1);
   --logo-mono-filter: brightness(0);
   --logo-mono-filter-hover: brightness(0) invert(1);
