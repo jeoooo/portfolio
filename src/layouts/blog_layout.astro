@@ -21,22 +21,22 @@ const { title, description, date, categories = [] } = frontmatter;
     <style is:global>
       article h1, article h2, article h3, article h4 {
         font-family: var(--brand-font-display);
-        font-weight: 700;
+        font-weight: var(--weight-bold);
         margin-top: 2rem;
         margin-bottom: 0.75rem;
-        color: #fff;
+        color: var(--ink);
       }
-      article h1 { font-size: 2rem; }
-      article h2 { font-size: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
+      article h1 { font-size: 2rem; font-weight: var(--weight-heavy); }
+      article h2 { font-size: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
       article h3 { font-size: 1.25rem; }
-      article p  { margin-bottom: 1rem; line-height: 1.75; color: #e5e5e5; }
-      article a  { color: #fff; text-decoration: underline; }
+      article p  { margin-bottom: 1rem; line-height: 1.75; color: var(--muted-soft); }
+      article a  { color: var(--ink); text-decoration: underline; }
       article ul, article ol { padding-left: 1.5rem; margin-bottom: 1rem; }
-      article li { margin-bottom: 0.25rem; color: #e5e5e5; line-height: 1.75; }
-      article pre  { background: #111; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; border: 1px solid #333; border-radius: 0; }
-      article code { font-family: var(--brand-font-mono); font-size: 0.85rem; color: #e5e5e5; }
-      article pre code { color: #e5e5e5; }
-      article blockquote { border-left: 3px solid #fff; padding-left: 1rem; color: #aaa; margin: 1.5rem 0; }
+      article li { margin-bottom: 0.25rem; color: var(--muted-soft); line-height: 1.75; }
+      article pre  { background: var(--surface); padding: 1rem; overflow-x: auto; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 0; }
+      article code { font-family: var(--brand-font-mono); font-size: 0.85rem; color: var(--muted-soft); }
+      article pre code { color: var(--muted-soft); }
+      article blockquote { border-left: 3px solid var(--ink); padding-left: 1rem; color: var(--muted); margin: 1.5rem 0; }
       article img { max-width: 100%; height: auto; margin: 1.5rem 0; }
     </style>
   </head>
@@ -64,7 +64,7 @@ const { title, description, date, categories = [] } = frontmatter;
         </div>
 
         {description && (
-          <p class="text-lg ibm-plex-sans-regular text-gray-300 mb-10 max-w-3xl">{description}</p>
+          <p class="text-lg ibm-plex-sans-light text-gray-300 mb-10 max-w-3xl">{description}</p>
         )}
 
         <div class="border-t border-white/20 pt-10">

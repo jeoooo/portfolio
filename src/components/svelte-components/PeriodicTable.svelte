@@ -57,7 +57,7 @@
     grid-column: 1 / -1;
     margin-top: 1.5rem;
     padding: 2rem 0 0.5rem;
-    border-top: 1px solid #fff;
+    border-top: 1px solid var(--ink);
     font-size: var(--text-2xl);
     font-weight: 800;
     line-height: 1.25;
@@ -85,13 +85,13 @@
       font-size: var(--text-xs);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #9a9790;
+      color: var(--muted-warm);
     }
     .axis hr {
       flex: 1;
       height: 1px;
       border: 0;
-      background: #2a2a28;
+      background: var(--rule);
     }
 
     .table {
@@ -114,7 +114,7 @@
     }
     .family-head b {
       font-weight: 400;
-      color: #9a9790;
+      color: var(--muted-warm);
     }
 
     .gap {
@@ -124,9 +124,9 @@
       grid-column: var(--c);
       grid-row: var(--r);
       aspect-ratio: 1 / 1.3;
-      border: 1px dashed #2a2a28;
+      border: 1px dashed var(--rule);
       font-size: var(--text-xs);
-      color: rgba(154, 151, 144, 0.55);
+      color: color-mix(in srgb, var(--muted-warm) 55%, transparent);
     }
   }
 </style>

@@ -56,9 +56,9 @@
   .cell {
     position: relative;
     min-height: 116px;
-    border: 2px solid #fff;
-    background: #000;
-    color: #fff;
+    border: 2px solid var(--ink);
+    background: var(--ground);
+    color: var(--ink);
     order: var(--o); /* mobile: sit under the family heading (headings use inline order) */
     transition: background 0.15s, color 0.15s;
   }
@@ -83,7 +83,7 @@
     cursor: pointer;
   }
   button.face:focus-visible {
-    outline: 3px solid #fff;
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
   }
 
@@ -91,7 +91,7 @@
     grid-area: 1 / 1;
     font-size: var(--text-xs);
     line-height: 1.2;
-    color: #9a9790;
+    color: var(--muted-warm);
     font-variant-numeric: tabular-nums;
   }
 
@@ -100,11 +100,11 @@
     width: 16px;
     height: 16px;
     object-fit: contain;
-    filter: grayscale(1);
+    filter: var(--logo-filter);
   }
-  /* Single-colour SVGs that ship dark: force them to white. */
+  /* Single-colour SVGs that ship dark: force them to the ink colour. */
   .logo.invert {
-    filter: brightness(0) invert(1);
+    filter: var(--logo-mono-filter);
   }
 
   .sym {
@@ -129,20 +129,20 @@
   /* Hover/focus invert, same gesture as the hero's link tiles. */
   .cell:not(.dim):hover,
   .cell:has(.face:focus-visible) {
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
   }
   .cell:not(.dim):hover .z,
   .cell:has(.face:focus-visible) .z {
-    color: #000;
+    color: var(--ground);
   }
   .cell:not(.dim):hover .logo,
   .cell:has(.face:focus-visible) .logo {
-    filter: grayscale(1) invert(1);
+    filter: var(--logo-filter-hover);
   }
   .cell:not(.dim):hover .logo.invert,
   .cell:has(.face:focus-visible) .logo.invert {
-    filter: brightness(0);
+    filter: var(--logo-mono-filter-hover);
   }
 
   /* Undiscovered: same cell, quieter. Mobile drops these entirely. */
@@ -189,23 +189,23 @@
       line-height: 1.15;
       letter-spacing: -0.02em;
       text-transform: none;
-      color: #9a9790;
+      color: var(--muted-warm);
       overflow-wrap: break-word;
       hyphens: none;
     }
     .cell:not(.dim):hover .name,
     .cell:has(.face:focus-visible) .name {
-      color: #000;
+      color: var(--ground);
     }
 
     .dim {
       display: block;
-      border: 1px solid #2a2a28;
+      border: 1px solid var(--rule);
     }
     .dim .z,
     .dim .sym,
     .dim .name {
-      color: rgba(154, 151, 144, 0.55);
+      color: color-mix(in srgb, var(--muted-warm) 55%, transparent);
     }
     .dim .logo {
       opacity: 0.4;
@@ -226,7 +226,7 @@
     width: 64px;
     min-height: 0;
     aspect-ratio: 1 / 1.3;
-    border: 2px solid #fff;
+    border: 2px solid var(--ink);
   }
   .compact .face {
     padding: 4px 3px;
@@ -259,7 +259,7 @@
     line-height: 1.15;
     letter-spacing: -0.02em;
     text-transform: none;
-    color: #9a9790;
+    color: var(--muted-warm);
     overflow-wrap: break-word;
     hyphens: none;
   }
@@ -269,7 +269,7 @@
   }
   .compact:hover .name,
   .compact:has(.face:focus-visible) .name {
-    color: #000;
+    color: var(--ground);
   }
 
   /* The element currently open in the modal, shown among its siblings. */

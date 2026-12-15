@@ -124,12 +124,12 @@
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     padding: 0;
-    border: 2px solid #fff;
-    background: #000;
-    color: #fff;
+    border: 2px solid var(--ink);
+    background: var(--ground);
+    color: var(--ink);
   }
   .element-modal::backdrop {
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--scrim);
   }
 
   .close {
@@ -141,9 +141,9 @@
     gap: 0.5rem;
     height: 2.5rem;
     padding: 0 0.75rem;
-    border: 1px solid #fff;
+    border: 1px solid var(--ink);
     background: transparent;
-    color: #fff;
+    color: var(--ink);
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -151,8 +151,8 @@
   }
   .close:hover,
   .close:focus-visible {
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
     outline: none;
   }
 
@@ -170,8 +170,8 @@
     width: 8.5rem;
     aspect-ratio: 1 / 1.3;
     padding: 8px 10px 10px;
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
   }
   .tile b {
     grid-area: 1 / 1;
@@ -185,11 +185,11 @@
     width: 1.25rem;
     height: 1.25rem;
     object-fit: contain;
-    filter: grayscale(1) invert(1);
+    filter: var(--tile-logo-filter);
   }
-  /* Icons that ship as dark single-colour SVGs are already dark on the white tile. */
+  /* Icons that ship as dark single-colour SVGs: forced to the colour that reads on the tile. */
   .tile img.dark {
-    filter: brightness(0);
+    filter: var(--tile-logo-mono-filter);
   }
   .tile i {
     grid-area: 2 / 1 / 3 / 3;
@@ -229,7 +229,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
 
   .body {
@@ -237,7 +237,7 @@
     grid-template-columns: 300px 1fr;
     gap: 2.5rem;
     padding: 2rem;
-    border-bottom: 1px solid #2a2a28;
+    border-bottom: 1px solid var(--rule);
   }
   .caption {
     margin-top: 0.75rem;
@@ -245,7 +245,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   .about {
     max-width: 56ch;
@@ -255,21 +255,21 @@
   dl {
     display: grid;
     grid-template-columns: 8.5rem 1fr;
-    border-top: 1px solid #2a2a28;
+    border-top: 1px solid var(--rule);
     margin: 0;
   }
   dt,
   dd {
     margin: 0;
     padding: 0.625rem 0;
-    border-bottom: 1px solid #2a2a28;
+    border-bottom: 1px solid var(--rule);
   }
   dt {
     padding-top: 0.8rem;
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   dd {
     font-size: var(--text-sm);
@@ -288,7 +288,7 @@
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a9790;
+    color: var(--muted-warm);
   }
   .chips {
     display: flex;
@@ -307,16 +307,16 @@
     align-items: center;
     height: 2.25rem;
     padding: 0 0.875rem;
-    border: 1px solid #fff;
-    color: #fff;
+    border: 1px solid var(--ink);
+    color: var(--ink);
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-decoration: none;
   }
   .links a:hover,
   .links a:focus-visible {
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ground);
     outline: none;
   }
 
