@@ -10,19 +10,25 @@
   // ---- Search -------------------------------------------------------------------------
   // Desktop: just start typing. The text shows large over the table, everything that does not
   // match drops to 15%, matches invert. Phones: a pinned search bar (no key capture).
-  // Never a trap: only letters, digits, space, Backspace and Esc are taken; the search clears
+  // Never a trap: only letters, digits, + # . space, Backspace and Esc are taken; the search clears
   // itself after 6s idle, on Esc, on the clear button, on a click elsewhere, and when the
   // Stack leaves the screen. All cells stay clickable while it is on.
   const IDLE_MS = 6000;
   const MAX_LEN = 40;
 
+  // Letters, digits and + # . are searchable, so "c++", "c#", ".net" and "node.js" all work.
+  const KEEP = /[^a-z0-9+#.]/g;
+  const TYPEABLE = /^[a-z0-9+#.]$/i;
+
   const index = table.elements.map((e) => {
-    const words = e.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const tokens = e.name.toLowerCase().split(/[^a-z0-9+#.]+/).filter(Boolean);
+    // "node.js" is searchable as node.js, node and js; ".net" as .net and net.
+    const words = [...new Set(tokens.flatMap((t) => [t, ...t.split(".").filter(Boolean)]))];
     return {
       z: e.z,
-      sym: e.symbol.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      sym: e.symbol.toLowerCase().replace(KEEP, ""),
       words,
-      flat: words.join(""),
+      flat: tokens.join(""),
       // Phones only show shipped / up-next cells, so only those can match there.
       shownOnPhone: Boolean(e.lit || e.next),
     };
@@ -47,7 +53,7 @@
   let timer;
 
   const matches = $derived.by(() => {
-    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const q = query.toLowerCase().replace(KEEP, "");
     if (!q) return null;
     return new Set(index.filter((e) => (wide || e.shownOnPhone) && test(e, q)).map((e) => e.z));
   });
@@ -70,6 +76,13 @@
     return () => clearTimeout(timer);
   });
 
+  // Phone field: same characters as the desktop keys, nothing else.
+  function onfield(e) {
+    const v = e.currentTarget.value.replace(/[^a-z0-9+#. ]/gi, "").replace(/^\s+/, "");
+    if (v !== e.currentTarget.value) e.currentTarget.value = v;
+    query = v;
+  }
+
   function interactiveTarget(el) {
     return Boolean(el?.closest?.("button, a, summary, [role=button]"));
   }
@@ -87,7 +100,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
     if (e.target?.closest?.("input, textarea, select, [contenteditable]")) return;
 
-    if (e.key.length === 1 && /[a-z0-9]/i.test(e.key)) {
+    if (e.key.length === 1 && TYPEABLE.test(e.key)) {
       if (query.length < MAX_LEN) query += e.key;
       e.preventDefault();
     } else if (e.key === " " && query && !interactiveTarget(e.target)) {
@@ -164,7 +177,7 @@
         enterkeyhint="search"
         maxlength={MAX_LEN}
         value={query}
-        oninput={(e) => (query = e.currentTarget.value.replace(/^\s+/, ""))}
+        oninput={onfield}
         onfocus={() => (typing = true)}
         onblur={() => (typing = false)}
       />
