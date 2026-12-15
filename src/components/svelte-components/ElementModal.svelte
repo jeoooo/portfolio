@@ -9,7 +9,14 @@
    * Details for one element of the tools table, in a native <dialog>.
    * `element` null = closed. `onselect(el)` switches to a sibling, `onclose()` clears the selection.
    */
-  let { element = null, onselect, onclose } = $props();
+  let { element: incoming = null, onselect, onclose } = $props();
+
+  // Keep showing the last element while the dialog fades out, so it does not empty before it goes.
+  let kept = null;
+  const element = $derived.by(() => {
+    if (incoming) kept = incoming;
+    return kept;
+  });
 
   let dialog;
 
@@ -22,8 +29,8 @@
   // Keep the dialog's open state in sync with `element`.
   $effect(() => {
     if (!dialog) return;
-    if (element && !dialog.open) dialog.showModal();
-    else if (!element && dialog.open) dialog.close();
+    if (incoming && !dialog.open) dialog.showModal();
+    else if (!incoming && dialog.open) dialog.close();
   });
 
   // What the visitor sees: used tools in full; up-next tools in part (I am still exploring
@@ -182,8 +189,46 @@
     background: var(--ground);
     color: var(--ink);
   }
+
+  /* Fade (and a small lift) in and out instead of cutting. The discrete transitions keep the
+     dialog and its backdrop rendered while they fade out; browsers without them just cut. */
+  .element-modal {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      overlay 0.22s allow-discrete,
+      display 0.22s allow-discrete;
+  }
+  .element-modal[open] {
+    opacity: 1;
+    transform: none;
+  }
   .element-modal::backdrop {
-    background: var(--scrim);
+    background-color: transparent;
+    transition:
+      background-color 0.22s ease,
+      overlay 0.22s allow-discrete,
+      display 0.22s allow-discrete;
+  }
+  .element-modal[open]::backdrop {
+    background-color: var(--scrim);
+  }
+  @starting-style {
+    .element-modal[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    .element-modal[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .element-modal,
+    .element-modal::backdrop {
+      transition: none;
+    }
   }
 
   .close {
