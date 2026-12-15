@@ -317,6 +317,15 @@ p {
   [data-cascade][data-in] > .cell.dim {
     opacity: 0.7;
   }
+  /* Stack search: the hard dim must beat the cascade's resting opacity, with no stagger delay. */
+  [data-cascade][data-in] > .cell.s-dim {
+    opacity: 0.15;
+    transition-delay: 0s;
+  }
+  [data-cascade][data-in] > .cell.s-match {
+    opacity: 1;
+    transition-delay: 0s;
+  }
 
   /* 04 Accordion: the panel grows to its own height and closes on the same curve.
      Needs ::details-content and interpolate-size; elsewhere it simply opens instantly. */
